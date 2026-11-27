@@ -200,7 +200,7 @@ window.PROJECTS_DATA = [
       "Offline App",
       "CI/CD"
     ],
-    "desc": "One offline vocabulary trainer for two TOEFL word lists, shipped twice from a single Windows machine: a SwiftUI iPhone build with no Mac, and a screen-for-screen Kotlin and Jetpack Compose Android port with no Android Studio, no local SDK and no emulator. Shares a deterministic weakness-scoring practice engine, five-answer cycle tracking, on-device pronunciation, grammar usage tips split out of the source definitions, an English/Persian RTL interface, and a byte-identical progress file whose backups move between the two builds unchanged. 128 unit tests across both codebases, with a four-job GitHub Actions pipeline per platform that generates the Xcode project with XcodeGen, builds the signed APK with Gradle, and screenshots every screen in light and dark.",
+    "desc": "One offline vocabulary trainer for three TOEFL word lists, shipped twice from a single Windows machine: a SwiftUI iPhone build with no Mac, and a screen-for-screen Kotlin and Jetpack Compose Android port with no Android Studio, no local SDK and no emulator. Shares a deterministic weakness-scoring practice engine, five-answer cycle tracking, on-device pronunciation, numbered meanings and highlighted grammar usage tips, an English/Persian RTL interface, and a byte-identical progress file whose backups move between the two builds unchanged. 139 unit tests across both codebases, with a four-job GitHub Actions pipeline per platform that generates the Xcode project with XcodeGen, builds the signed APK with Gradle, and screenshots every screen in light and dark.",
     "tools": [
       "Swift",
       "SwiftUI",
@@ -214,7 +214,8 @@ window.PROJECTS_DATA = [
       "JUnit",
       "GitHub Actions",
       "JSON",
-      "Sideloadly"
+      "Sideloadly",
+      "IPASide"
     ],
     "tags": [
       "Mobile Application",

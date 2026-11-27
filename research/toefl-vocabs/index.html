@@ -23,7 +23,7 @@
     <div class="hero-accent-blur"></div>
     <div class="hero-meta">iOS &middot; SwiftUI &middot; Android &middot; Jetpack Compose &middot; Offline-First &middot; GitHub Actions</div>
     <h1>TOEFL Vocab: One Offline Vocabulary Trainer, Two Native Codebases, Neither Built Locally</h1>
-    <div class="hero-subtitle">The same study app for two classic TOEFL word lists, shipped twice — a SwiftUI iPhone build and a screen-for-screen Kotlin and Jetpack Compose Android port — both developed entirely on one Windows machine with no Mac, no Xcode GUI, no Android Studio, no local SDK and no simulator or emulator of any kind. Every commit for both platforms is compiled, tested and screenshotted on GitHub Actions runners, and the shared study engine — adaptive ordering, a five-answer cycle rule, and reporting — is deterministic and unit-tested because CI is the only feedback that exists.</div>
+    <div class="hero-subtitle">The same study app for three TOEFL word lists, shipped twice — a SwiftUI iPhone build and a screen-for-screen Kotlin and Jetpack Compose Android port — both developed entirely on one Windows machine with no Mac, no Xcode GUI, no Android Studio, no local SDK and no simulator or emulator of any kind. Every commit for both platforms is compiled, tested and screenshotted on GitHub Actions runners, and the shared study engine — adaptive ordering, a five-answer cycle rule, and reporting — is deterministic and unit-tested because CI is the only feedback that exists.</div>
     <div class="btn-group">
         <a class="btn-modern-primary" href="https://github.com/a1mohamad/toefl-vocabs-ios-app" target="_blank"><i class="fa-brands fa-github"></i><span>iOS Repo</span></a>
         <a class="btn-modern-primary" href="https://github.com/a1mohamad/toefl-vocabs-android-app" target="_blank"><i class="fa-brands fa-github"></i><span>Android Repo</span></a>
@@ -37,11 +37,11 @@
 <div class="main-layout">
 
     <div class="metrics-strip cols-6">
-        <div class="metric-block" data-metric-target="358" data-metric-type="integer"><div class="metric-label">Vocabulary Entries</div><div class="metric-value champion-color">0</div></div>
-        <div class="metric-block" data-metric-target="17" data-metric-type="integer"><div class="metric-label">Sections Across Two Books</div><div class="metric-value">0</div></div>
-        <div class="metric-block" data-metric-target="128" data-metric-type="integer"><div class="metric-label">Unit Tests Across Both Builds</div><div class="metric-value champion-color">0</div></div>
-        <div class="metric-block" data-metric-target="36" data-metric-type="integer"><div class="metric-label">Screens Captured per CI Run</div><div class="metric-value">0</div></div>
-        <div class="metric-block" data-metric-target="64" data-metric-type="integer"><div class="metric-label">Swift + Kotlin Source Files</div><div class="metric-value">0</div></div>
+        <div class="metric-block" data-metric-target="1917" data-metric-type="integer"><div class="metric-label">Vocabulary Entries</div><div class="metric-value champion-color">0</div></div>
+        <div class="metric-block" data-metric-target="111" data-metric-type="integer"><div class="metric-label">Sections Across Three Books</div><div class="metric-value">0</div></div>
+        <div class="metric-block" data-metric-target="139" data-metric-type="integer"><div class="metric-label">Unit Tests Across Both Builds</div><div class="metric-value champion-color">0</div></div>
+        <div class="metric-block" data-metric-target="40" data-metric-type="integer"><div class="metric-label">Screens Captured per CI Run</div><div class="metric-value">0</div></div>
+        <div class="metric-block" data-metric-target="66" data-metric-type="integer"><div class="metric-label">Swift + Kotlin Source Files</div><div class="metric-value">0</div></div>
         <div class="metric-block"><div class="metric-label">Developer Machine</div><div class="metric-value metric-tech-value"><i class="fa-brands fa-windows"></i><span>Windows</span></div></div>
     </div>
 
@@ -51,7 +51,7 @@
         <div class="metric-block"><div class="metric-label">Android Language</div><div class="metric-value tool-value">Kotlin 2.0</div></div>
         <div class="metric-block"><div class="metric-label">Android Interface</div><div class="metric-value tool-value">Jetpack Compose</div></div>
         <div class="metric-block"><div class="metric-label">CI/CD</div><div class="metric-value tool-value">GitHub Actions</div></div>
-        <div class="metric-block"><div class="metric-label">Delivery</div><div class="metric-value tool-value">Sideloadly &middot; Signed APK</div></div>
+        <div class="metric-block"><div class="metric-label">Delivery</div><div class="metric-value tool-value">Sideloadly / IPASide &middot; Signed APK</div></div>
     </div>
 
     <div class="notebook-switcher cols-7" role="tablist" aria-label="TOEFL Vocab project areas">
@@ -76,7 +76,7 @@
         <div class="section-body"><div class="section-body-inner">
             <div class="theory-split cols-4">
                 <div class="theory-block stagger-child">
-                    <div class="theory-card-header"><div class="theory-title">Content Layer</div><span class="theory-badge">358 entries</span></div>
+                    <div class="theory-card-header"><div class="theory-title">Content Layer</div><span class="theory-badge">1,917 entries</span></div>
                     <p class="theory-explanation">Two bundled JSON files — words and ordering — merged at launch into an indexed catalog. Adding vocabulary is a data change with no Swift change.</p>
                 </div>
                 <div class="theory-block stagger-child">
@@ -109,7 +109,7 @@
             </div>
             <div class="section-body"><div class="section-body-inner">
                 <div class="overview-text stagger-child">
-                    <p>The app is built on two published word lists — <strong>504 Absolutely Essential Words</strong> (Barron's) and <strong>400 Must-Have Words for the TOEFL</strong> (McGraw-Hill). Both are bundled as JSON and read at launch. Each section carries two independent lists: <code>main</code>, the book's own words, and <code>extras</code>, additional words collected alongside them. Either may be absent, and a review section with no extras simply does not offer that list.</p>
+                    <p>The app is built on three word lists — <strong>504 Absolutely Essential Words</strong> (Barron's), its <strong>125 Hard but Essential Words</strong> appendix, and <strong>400 Must-Have Words for the TOEFL</strong> (McGraw-Hill). All three are bundled as JSON and read at launch. Version 2.0 added the third book and completed the other two; version 2.1 completed the 125 appendix, and every word ID from 2.0 is still present, so study history carries over. Each section carries two independent lists: <code>main</code>, the book's own words, and <code>extras</code>, additional words collected alongside them. Either may be absent, and a review section with no extras simply does not offer that list.</p>
                     <div class="note-grid">
                         <div class="note-card"><strong>Fully offline</strong><span>Nothing is fetched. The word lists, the ordering metadata and the app icon are all inside the bundle.</span></div>
                         <div class="note-card"><strong>Data-only growth</strong><span>Appending a day means editing two JSON files and running the validator — no Swift change is required.</span></div>
@@ -117,10 +117,10 @@
                     </div>
                 </div>
                 <div class="kpi-grid stagger-child">
-                    <div class="kpi-card"><span class="kpi-label">Total Entries</span><span class="kpi-value good">358</span></div>
-                    <div class="kpi-card"><span class="kpi-label">Main Words</span><span class="kpi-value">194</span></div>
-                    <div class="kpi-card"><span class="kpi-label">Extra Words</span><span class="kpi-value">164</span></div>
-                    <div class="kpi-card"><span class="kpi-label">Sections</span><span class="kpi-value good">17</span></div>
+                    <div class="kpi-card"><span class="kpi-label">Total Entries</span><span class="kpi-value good">1,917</span></div>
+                    <div class="kpi-card"><span class="kpi-label">Main Words</span><span class="kpi-value">1,111</span></div>
+                    <div class="kpi-card"><span class="kpi-label">Extra Words</span><span class="kpi-value">806</span></div>
+                    <div class="kpi-card"><span class="kpi-label">Sections</span><span class="kpi-value good">111</span></div>
                 </div>
             </div></div>
         </section>
@@ -164,11 +164,12 @@
                         <tbody>
                             <tr><td><code>vocabs.json</code></td><td>book &rarr; section &rarr; category</td><td>Every word and definition. Word order is stored as an explicit array, not object keys.</td></tr>
                             <tr><td><code>catalog.json</code></td><td>ordered <code>books[]</code> array</td><td>Book and section order, display titles, and the intro copy shown before each book and section.</td></tr>
-                            <tr><td><code>main</code></td><td>array of <code>{term, definition}</code></td><td>The book's own words for that section — 194 across the library.</td></tr>
+                            <tr><td><code>main</code></td><td>array of <code>{term, definition}</code></td><td>The book's own words for that section — 1,111 across the library.</td></tr>
                             <tr><td><code>extras</code></td><td>array of <code>{term, definition}</code></td><td>Additional words collected alongside the section. Optional; review sections omit it.</td></tr>
                             <tr><td><code>schemaVersion</code></td><td>integer</td><td>Currently <code>1</code>. Present so a future format change can be detected rather than guessed.</td></tr>
                             <tr class="target-row-highlight"><td><code>kind</code></td><td><span class="taxonomy-tag target-style">lesson | review</span></td><td>Distinguishes a numbered day from a consolidation round, which the UI labels differently.</td></tr>
-                            <tr><td><code>---</code> in a definition</td><td>inline marker</td><td>Everything after it is a grammar usage note, not part of the meaning. Split out at load time into <code>usageTip</code> — 24 of the 358 entries carry one.</td></tr>
+                            <tr><td><code>---</code> in a definition</td><td>inline marker</td><td>Everything after it is a grammar usage note, not part of the meaning. Each marker starts a separate entry in <code>usageTips</code> — 143 of the 1,917 entries carry at least one.</td></tr>
+                            <tr><td><code>;</code> in a definition</td><td>inline marker</td><td>Separates the senses of a word. Two or more are shown as a numbered list, one per line.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -246,7 +247,7 @@
                         <ul>
                             <li>Merges both files into an ordered, indexed <code>VocabCatalog</code></li>
                             <li>Assigns each word a stable <code>VocabID</code> and an <code>orderIndex</code></li>
-                            <li>Splits a definition at <code>---</code> into meaning and <code>usageTip</code></li>
+                            <li>Splits a definition at each <code>---</code> into a meaning and its <code>usageTips</code></li>
                             <li>Falls back to the legacy word format when it encounters one</li>
                             <li>Returns a usable catalog even when content is partially missing</li>
                         </ul>
@@ -255,7 +256,7 @@
                         <span class="tech-badge"><i class="fa-solid fa-palette"></i> Presentation Metadata</span>
                         <h3>What the catalog adds</h3>
                         <ul>
-                            <li>Book <code>theme</code> — <code>indigo</code> for 504, <code>teal</code> for 400</li>
+                            <li>Book <code>theme</code> — <code>indigo</code> for 504, <code>rose</code> for 125, <code>teal</code> for 400</li>
                             <li><code>shortTitle</code> for compact rendering in Reports</li>
                             <li>Per-book and per-section <code>intro</code> copy</li>
                             <li><code>kind</code> to separate lessons from review rounds</li>
@@ -269,8 +270,8 @@
             <div class="section-header">
                 <div class="panel-header-content">
                     <span class="panel-tag">Record Modeling</span>
-                    <h2>Usage Tips Split from Definitions</h2>
-                    <p class="panel-desc">Some definitions carry grammar advice after a <code>---</code> marker. Advice about using a word is not what the word means, so it must not be memorised as the answer.</p>
+                    <h2>Numbered Meanings &amp; Usage Tips</h2>
+                    <p class="panel-desc">One definition string can hold several meanings, split by <code>;</code>, and grammar advice after each <code>---</code> marker. The app separates them, so each sense is clear and advice is not memorised as the answer.</p>
                 </div>
                 <div class="chevron"></div>
             </div>
@@ -278,63 +279,66 @@
                 <div class="theory-split">
                     <div class="theory-block stagger-child">
                         <div class="theory-card-header"><div class="theory-title">Two Facts in One Field</div><span class="theory-badge">Parsing</span></div>
-                        <div class="theory-explanation">The source lists write collocation notes inline: <code>"a strong influence --- followed by on or of"</code>. Shown unsplit, the note becomes part of the text the learner is grading themselves against — so <strong>24 of the 358 entries</strong> would train the wrong recall. The split happens once in <code>VocabCatalogLoader</code>, which keeps every screen downstream working with a clean <code>definition</code> and an optional <code>usageTip</code> rather than parsing strings itself.</div>
+                        <div class="theory-explanation">The source lists write collocation notes inline: <code>"a strong influence --- followed by on or of"</code>. Shown unsplit, the note becomes part of the text the learner is grading themselves against — so <strong>143 of the 1,917 entries</strong> would train the wrong recall. The split happens once in <code>VocabCatalogLoader</code>, which keeps every screen downstream working with a clean <code>definition</code> and a list of <code>usageTips</code> rather than parsing strings itself. Since 2.0 each marker starts its own tip, because four words carry two separate pieces of advice.</div>
                     </div>
                     <div class="theory-block stagger-child">
                         <div class="theory-card-header"><div class="theory-title">Failing Toward the Meaning</div><span class="theory-badge champion-badge">Resilience</span></div>
-                        <div class="theory-explanation">A row that is only a note, or that has nothing before the marker, keeps its original text and reports no tip. Losing a definition to an over-eager split would be far worse than rendering one unsplit line, so the guard is deliberately biased toward keeping the meaning. Further markers after the first belong to the note, not to a third field.</div>
+                        <div class="theory-explanation">A row that is only a note, or that has nothing before the marker, keeps its original text and reports no tip. Losing a definition to an over-eager split would be far worse than rendering one unsplit line, so the guard is deliberately biased toward keeping the meaning. A word with several senses (857 entries) shows them as a numbered list under a <em>Meanings</em> heading.</div>
                     </div>
                 </div>
                 <div class="implementation-grid stagger-child" style="margin-top:24px;">
                     <div class="terminal-panel implementation-code">
-                        <div class="terminal-header"><div class="terminal-dots"><div class="terminal-dot"></div><div class="terminal-dot"></div><div class="terminal-dot"></div></div><div class="terminal-title">split_usage_tip.swift</div><div></div></div>
-                        <div class="terminal-body compact-code"><pre data-lang="swift">static func splitUsageTip(from raw: String)
-    -&gt; (definition: String, usageTip: String?) {
+                        <div class="terminal-header"><div class="terminal-dots"><div class="terminal-dot"></div><div class="terminal-dot"></div><div class="terminal-dot"></div></div><div class="terminal-title">split_definition.swift</div><div></div></div>
+                        <div class="terminal-body compact-code"><pre data-lang="swift">static func splitDefinition(from raw: String)
+    -&gt; (definition: String, usageTips: [String]) {
 
     let whole = raw.trimmingCharacters(in: .whitespacesAndNewlines)
 
     let parts = whole.components(separatedBy: usageTipSeparator)
-    guard parts.count &gt; 1 else { return (whole, nil) }
+    guard parts.count &gt; 1 else { return (whole, []) }
 
-    let definition = parts[0]
-        .trimmingCharacters(in: .whitespacesAndNewlines)
-    // Any further markers belong to the note, not to another field.
-    let tip = parts.dropFirst()
-        .joined(separator: usageTipSeparator)
-        .trimmingCharacters(in: .whitespacesAndNewlines)
+    let definition = parts[0].trimmingCharacters(in: .whitespacesAndNewlines)
+    // Each marker starts a new tip; empty stretches are dropped.
+    let tips = parts
+        .dropFirst()
+        .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+        .filter { !$0.isEmpty }
 
-    guard !definition.isEmpty else { return (whole, nil) }
-    return (definition, tip.isEmpty ? nil : tip)
+    guard !definition.isEmpty else { return (whole, []) }
+    return (definition, tips)
 }</pre></div>
                     </div>
                     <div class="terminal-panel implementation-code">
-                        <div class="terminal-header"><div class="terminal-dots"><div class="terminal-dot"></div><div class="terminal-dot"></div><div class="terminal-dot"></div></div><div class="terminal-title">usage_tip_view.swift</div><div></div></div>
-                        <div class="terminal-body compact-code"><pre data-lang="swift">// Rendered only after the definition is revealed, and styled as an
-// aside rather than as more dictionary text.
-if let tip = item.usageTip {
-    UsageTipView(tip: tip)
-}
+                        <div class="terminal-header"><div class="terminal-dots"><div class="terminal-dot"></div><div class="terminal-dot"></div><div class="terminal-dot"></div></div><div class="terminal-title">split_meanings.swift</div><div></div></div>
+                        <div class="terminal-body compact-code"><pre data-lang="swift">// Derived from the definition rather than stored, so it can never
+// disagree with it. The screen and VoiceOver read the same list.
+var meanings: [String] { VocabItem.splitMeanings(definition) }
 
-// Inside UsageTipView: the label repeats what the icon says, so the
-// emoji is never the only cue, and the whole block is one VoiceOver
-// element rather than three fragments.
-Text(strings[.practiceTip].uppercased())
-    .foregroundStyle(Palette.warning)
-.background(Palette.warningSoft)
-.accessibilityElement(children: .ignore)
-.accessibilityLabel("\(strings[.practiceTip]): \(tip)")</pre></div>
+static func splitMeanings(_ definition: String) -&gt; [String] {
+    let parts = definition
+        .components(separatedBy: ";")
+        .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+        .filter { !$0.isEmpty }
+    // A definition of only semicolons would otherwise come back empty
+    // and leave the practice screen with no answer on it at all.
+    return parts.isEmpty ? [definition] : parts
+}</pre></div>
                     </div>
+                </div>
+                <div class="viz-display-grid two" style="margin-top:24px;">
+                    <div class="viz-wrapper-card stagger-child"><img src="images/practice-revealed-dark.png" alt="Revealed word with two numbered meanings"><div class="viz-meta-text">Numbered meanings &mdash; one sense per line</div></div>
+                    <div class="viz-wrapper-card stagger-child"><img src="images/practice-tip-dark.png" alt="Revealed word with two usage tips and coloured quoted words"><div class="viz-meta-text">Usage tips &mdash; one lightbulb each, with the quoted words coloured</div></div>
                 </div>
                 <div class="tech-grid stagger-child" style="margin-top:24px;">
                     <div class="tech-card">
                         <span class="tech-badge"><i class="fa-solid fa-lightbulb"></i> Presentation</span>
                         <h3>An aside, not a second definition</h3>
-                        <p>The tip appears under the revealed definition in a tinted card with a lightbulb and a localised <em>Tip</em> / <em>نکته</em> label. <code>Palette.warningSoft</code> was added to the design system for it, in both light and dark variants, so the aside reads as advisory in either appearance without inventing a one-off colour.</p>
+                        <p>Tips appear under the revealed definition in one tinted card with a localised heading and a lightbulb for each tip. <code>TipMarkup</code> finds the <code>'quoted'</code> words inside a tip, which are then coloured and bolded; a quote only opens at a word boundary, so an apostrophe like the one in <em>someone's</em> is left alone. <code>Palette.warningSoft</code> was added to the design system for it, in both light and dark variants, so the aside reads as advisory in either appearance without inventing a one-off colour.</p>
                     </div>
                     <div class="tech-card">
                         <span class="tech-badge"><i class="fa-solid fa-vial"></i> Verification</span>
                         <h3>Proven by the loader tests</h3>
-                        <p>The splitting rule is pure and total, so it is asserted directly: a plain definition passes through untouched, a marked one splits, a note-only row keeps its text, and repeated markers stay inside the tip. That is what took <code>VocabCatalogLoaderTests</code> from 14 tests to 16.</p>
+                        <p>These rules are pure, so they are asserted directly: tip splitting and its edge cases, meaning numbering, and the quoted-word scanner. <code>VocabCatalogLoaderTests</code> now has 18 tests on each platform.</p>
                     </div>
                 </div>
             </div></div>
@@ -395,9 +399,8 @@ python Scripts/validate_content.py --strict</pre></div>
                 <div class="chevron"></div>
             </div>
             <div class="section-body"><div class="section-body-inner">
-                <div class="viz-display-grid three">
-                    <div class="viz-wrapper-card stagger-child"><img src="images/library-dark.png" alt="Library screen listing both vocabulary books with progress meters"><div class="viz-meta-text">Library — both books with progress at a glance, driven by the catalog's ordering</div></div>
-                    <div class="viz-wrapper-card stagger-child"><img src="images/book-dark.png" alt="Book introduction screen with section list"><div class="viz-meta-text">Book intro — the <code>intro</code> copy and section list come straight from catalog.json</div></div>
+                <div class="viz-display-grid two">
+                    <div class="viz-wrapper-card stagger-child"><img src="images/library-dark.png" alt="Library screen listing all three vocabulary books with progress meters"><div class="viz-meta-text">Library — all three books with progress at a glance, driven by the catalog's ordering</div></div>
                     <div class="viz-wrapper-card stagger-child"><img src="images/section-dark.png" alt="Section screen with Main and Extra list pickers and a preview of queued words"><div class="viz-meta-text">Section — Main/Extra picker, with the adaptive queue previewed before starting</div></div>
                 </div>
             </div></div>
@@ -692,7 +695,7 @@ items
                     </table>
                 </div>
                 <div class="executive-summary-box stagger-child" style="margin-top:24px;">
-                    <p><strong>Diagnostic breakdown:</strong> <code>StatsAggregator</code> is pure and synchronous — the same catalog and progress always return the same numbers. With only a few hundred words, a full recompute per render is cheaper than any caching scheme would be to maintain, and it keeps the whole reporting path trivially testable.</p>
+                    <p><strong>Diagnostic breakdown:</strong> <code>StatsAggregator</code> is pure and synchronous — the same catalog and progress always return the same numbers. With under two thousand entries, a full recompute per render is cheaper than any caching scheme would be to maintain, and it keeps the whole reporting path trivially testable.</p>
                 </div>
             </div></div>
         </section>
@@ -757,7 +760,7 @@ items
             </div>
             <div class="section-body"><div class="section-body-inner">
                 <div class="architecture-flow">
-                    <div class="flow-step"><span>01</span><strong>Library</strong><p>Both books with progress meters and a "continue" offer from <code>lastLocation</code>.</p></div>
+                    <div class="flow-step"><span>01</span><strong>Library</strong><p>All three books with progress meters and a "continue" offer from <code>lastLocation</code>.</p></div>
                     <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
                     <div class="flow-step"><span>02</span><strong>Book &amp; Section</strong><p>Intro copy, then a Main/Extra picker with the adaptive queue previewed.</p></div>
                     <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
@@ -771,8 +774,8 @@ items
                         <tbody>
                             <tr><td><code>App/RootView.swift</code></td><td>Root tab shell and one-time dependency wiring for all five stores.</td></tr>
                             <tr><td><code>Navigation/Router.swift</code></td><td>Tab and stack navigation plus modal practice sessions — a coordinator in all but name.</td></tr>
-                            <tr><td><code>DesignSystem/Theme.swift</code></td><td>Palette, typography and the per-book indigo/teal accents.</td></tr>
-                            <tr><td><code>DesignSystem/Components.swift</code></td><td>Shared building blocks: checklist row, progress meter, section tiles, buttons, usage-tip card.</td></tr>
+                            <tr><td><code>DesignSystem/Theme.swift</code></td><td>Palette, typography and the per-book indigo, rose and teal accents.</td></tr>
+                            <tr><td><code>DesignSystem/Components.swift</code></td><td>Shared building blocks: checklist row, progress meter, section tiles, buttons, meaning list and usage-tips card.</td></tr>
                             <tr><td><code>Core/Localization/LayoutDirectionBridge.swift</code></td><td>Forces UIKit's writing direction to match the app's language setting — the whole UIKit surface area outside <code>Haptics</code>.</td></tr>
                             <tr><td><code>Features/Practice/PracticeViewModel.swift</code></td><td>The practice session state machine — queue, reveal state, answer routing, completion.</td></tr>
                             <tr><td><code>Features/Reports/ReportsView.swift</code></td><td>Mastery ring, section heat grid, weakest-words list, and the drill launcher.</td></tr>
@@ -820,15 +823,23 @@ items
                     </div>
                     <div class="terminal-panel implementation-code">
                         <div class="terminal-header"><div class="terminal-dots"><div class="terminal-dot"></div><div class="terminal-dot"></div><div class="terminal-dot"></div></div><div class="terminal-title">audio_session.swift</div><div></div></div>
-                        <div class="terminal-body compact-code"><pre data-lang="swift">// `.playback` so pronunciation still works with the ring/silent switch
-// flipped to silent — a muted vocabulary app is a bug report.
-// `.duckOthers` lowers the user's music instead of stopping it.
-let session = AVAudioSession.sharedInstance()
-try session.setCategory(.playback,
-                        mode: .spokenAudio,
-                        options: [.duckOthers])
-try session.setActive(true)</pre></div>
+                        <div class="terminal-body compact-code"><pre data-lang="swift">// A cancelled older utterance can report completion after its
+// replacement starts. Only the current one owns the audio session.
+private func finish(_ utterance: AVSpeechUtterance) {
+    guard currentUtterance === utterance else { return }
+    currentUtterance = nil
+    isSpeaking = false
+    speakingText = nil
+    deactivateSession()
+}
+
+// Inside deactivateSession(): hand the volume back to other audio.
+try AVAudioSession.sharedInstance()
+    .setActive(false, options: [.notifyOthersOnDeactivation])</pre></div>
                     </div>
+                </div>
+                <div class="executive-summary-box stagger-child" style="margin-top:24px;">
+                    <p><strong>Fixed in 2.1:</strong> the session ducks other audio with <code>.duckOthers</code>, but it was never released, so music could stay quiet after a word had been spoken. Pronunciation now releases the session when speech finishes or is stopped, and a late callback from an older word can no longer cut off the current one.</p>
                 </div>
             </div></div>
         </section>
@@ -936,9 +947,8 @@ static func apply(_ direction: LayoutDirection) {
                     <div class="viz-wrapper-card stagger-child"><div class="viz-title">Reports &mdash; Light</div><img src="images/reports-light.png" alt="Reports screen in light appearance"></div>
                     <div class="viz-wrapper-card stagger-child"><div class="viz-title">Reports &mdash; Dark</div><img src="images/reports-dark.png" alt="Reports screen in dark appearance"></div>
                 </div>
-                <div class="viz-display-grid three" style="margin-top:24px;">
+                <div class="viz-display-grid two" style="margin-top:24px;">
                     <div class="viz-wrapper-card stagger-child"><img src="images/settings-light.png" alt="Settings screen in light appearance"><div class="viz-meta-text">Settings — accent, speech rate, language, and progress backup controls</div></div>
-                    <div class="viz-wrapper-card stagger-child"><img src="images/about-dark.png" alt="About screen"><div class="viz-meta-text">About — version, licensing, and the content attribution notice</div></div>
                     <div class="viz-wrapper-card stagger-child"><img src="images/practice-light.png" alt="Practice screen in light appearance"><div class="viz-meta-text">Practice in light appearance — the same layout, re-themed</div></div>
                 </div>
             </div></div>
@@ -955,7 +965,7 @@ static func apply(_ direction: LayoutDirection) {
             </div>
             <div class="section-body"><div class="section-body-inner">
                 <div class="executive-summary-box stagger-child">
-                    <p><strong>Design readout:</strong> Without SwiftUI Previews, every layout decision is a hypothesis until CI renders it. That pushes the design toward things that fail safely — Dynamic Type instead of fixed sizes, stores instead of scattered state, one view model instead of many — and makes the automatic screenshot job the real design tool. Eighteen images per run is what replaces the canvas.</p>
+                    <p><strong>Design readout:</strong> Without SwiftUI Previews, every layout decision is a hypothesis until CI renders it. That pushes the design toward things that fail safely — Dynamic Type instead of fixed sizes, stores instead of scattered state, one view model instead of many — and makes the automatic screenshot job the real design tool. Twenty images per platform on each run are what replace the canvas.</p>
                 </div>
             </div></div>
         </section>
@@ -1025,8 +1035,8 @@ static func apply(_ direction: LayoutDirection) {
                         <div class="theory-explanation">A schema or migration bug costs one full CI round trip to observe and another to confirm a fix. One atomic write has far less that can go wrong.</div>
                     </div>
                     <div class="theory-block stagger-child">
-                        <div class="theory-card-header"><div class="theory-title">Actual Load</div><span class="theory-badge">358 records</span></div>
-                        <div class="theory-explanation">The whole dataset is a few hundred small records. There is no query load here that would justify a database engine.</div>
+                        <div class="theory-card-header"><div class="theory-title">Actual Load</div><span class="theory-badge">1,917 entries</span></div>
+                        <div class="theory-explanation">Even with every word studied, the dataset is under two thousand entries of small records. There is no query load here that would justify a database engine.</div>
                     </div>
                 </div>
                 <div class="executive-summary-box stagger-child" style="margin-top:24px;">
@@ -1131,6 +1141,29 @@ static func decode(from data: Data) throws -&gt; ProgressBackup {
         <section class="section section-collapsible">
             <div class="section-header">
                 <div class="panel-header-content">
+                    <span class="panel-tag">Release 2.1</span>
+                    <h2>Safer Saves &amp; Stricter Import on Android</h2>
+                    <p class="panel-desc">Two reliability fixes in the Kotlin build. The progress-file format did not change.</p>
+                </div>
+                <div class="chevron"></div>
+            </div>
+            <div class="section-body"><div class="section-body-inner">
+                <div class="theory-split">
+                    <div class="theory-block stagger-child">
+                        <div class="theory-card-header"><div class="theory-title">Ordered, Atomic Writes</div><span class="theory-badge champion-badge">No stale saves</span></div>
+                        <div class="theory-explanation">Each save now waits for the one before it, so an older snapshot can never land after a newer one, for example after a reset or restore. The file is written to a temporary sibling, synced to disk and moved over the old file atomically. The old fallback that overwrote the good file directly is gone.</div>
+                    </div>
+                    <div class="theory-block stagger-child">
+                        <div class="theory-card-header"><div class="theory-title">Strict Backup Import</div><span class="theory-badge">Validation</span></div>
+                        <div class="theory-explanation">The Kotlin envelope had default values, so some unrelated JSON files could pass the check. The <code>app</code> marker, <code>format</code> and <code>progress</code> fields are now required, and invalid values are no longer silently replaced with defaults. Both fixes have new tests. In the same release, system Back leaves the app correctly from a root screen.</div>
+                    </div>
+                </div>
+            </div></div>
+        </section>
+
+        <section class="section section-collapsible">
+            <div class="section-header">
+                <div class="panel-header-content">
                     <span class="panel-tag">Persistence Synthesis</span>
                     <h2>Storage Readout</h2>
                     <p class="panel-desc">The cheapest thing that could possibly work, chosen on purpose.</p>
@@ -1160,12 +1193,12 @@ static func decode(from data: Data) throws -&gt; ProgressBackup {
             </div>
             <div class="section-body"><div class="section-body-inner">
                 <div class="overview-text stagger-child">
-                    <p><strong>69 tests across five files</strong> target exactly the logic a screenshot cannot show: the cycle rule, the ordering formula, catalog assembly and definition splitting, backup validation, and bilingual string coverage. They run on a macOS runner in their own CI job, kept separate from the screenshot job so a failing test still produces a picture of the UI.</p>
+                    <p><strong>71 tests across five files</strong> in the iOS build target exactly the logic a screenshot cannot show: the cycle rule, the ordering formula, catalog assembly and definition splitting, backup validation, and bilingual string coverage. They run on a macOS runner in their own CI job, kept separate from the screenshot job so a failing test still produces a picture of the UI.</p>
                     <div class="kpi-grid">
-                        <div class="kpi-card"><span class="kpi-label">Total Tests</span><span class="kpi-value good">69</span></div>
+                        <div class="kpi-card"><span class="kpi-label">Total Tests</span><span class="kpi-value good">71</span></div>
                         <div class="kpi-card"><span class="kpi-label">Test Files</span><span class="kpi-value">5</span></div>
                         <div class="kpi-card"><span class="kpi-label">Coverage Gathering</span><span class="kpi-value">Enabled</span></div>
-                        <div class="kpi-card"><span class="kpi-label">Swift LOC Under Test</span><span class="kpi-value good">5,853</span></div>
+                        <div class="kpi-card"><span class="kpi-label">Swift LOC Under Test</span><span class="kpi-value good">6,220</span></div>
                     </div>
                 </div>
             </div></div>
@@ -1205,7 +1238,7 @@ static func decode(from data: Data) throws -&gt; ProgressBackup {
                         <thead><tr><th>Test File</th><th>Tests</th><th>Covers</th></tr></thead>
                         <tbody>
                             <tr class="target-row-highlight"><td><code>ReportingAndStringsTests.swift</code></td><td><span class="taxonomy-tag target-style">16</span></td><td>Stats aggregation, run-completion logic, and bilingual string-table coverage.</td></tr>
-                            <tr><td><code>VocabCatalogLoaderTests.swift</code></td><td>16</td><td>Book/section ordering against <code>catalog.json</code>, usage-tip splitting and its edge cases, legacy word-format fallback, graceful degradation on missing content.</td></tr>
+                            <tr><td><code>VocabCatalogLoaderTests.swift</code></td><td>18</td><td>Book/section ordering against <code>catalog.json</code>, usage-tip splitting and its edge cases, meaning numbering, the quoted-word scanner, legacy word-format fallback, graceful degradation on missing content.</td></tr>
                             <tr><td><code>AdaptiveOrderingTests.swift</code></td><td>14</td><td>The weakness-scoring formula, ordering determinism, and the Extra Practice queue.</td></tr>
                             <tr><td><code>WordStatsCycleTests.swift</code></td><td>13</td><td>The five-answer cycle rule, recap display, and resilience against a hand-edited or truncated save file.</td></tr>
                             <tr><td><code>ProgressBackupTests.swift</code></td><td>10</td><td>Backup envelope validation, format rejection, and non-destructive failure on a wrong file.</td></tr>
@@ -1297,12 +1330,12 @@ xcodebuild test \
             </div>
             <div class="section-body"><div class="section-body-inner">
                 <div class="dependency-list stagger-child">
-                    <div class="dependency-row"><i class="fa-brands fa-github dep-icon"></i><div><strong>GitHub Actions</strong><span>Four jobs on <code>ubuntu-latest</code> and <code>macos-14</code>, with a concurrency group that cancels superseded runs on the same ref.</span></div></div>
+                    <div class="dependency-row"><i class="fa-brands fa-github dep-icon"></i><div><strong>GitHub Actions</strong><span>Four jobs on <code>ubuntu-latest</code> and <code>macos-15</code>, with a concurrency group that cancels superseded runs on the same ref.</span></div></div>
                     <div class="dependency-row"><i class="fa-solid fa-diagram-project dep-icon"></i><div><strong>XcodeGen</strong><span>Installed via Homebrew on each macOS job and run as <code>xcodegen generate</code> to rebuild the project from <code>project.yml</code>.</span></div></div>
                     <div class="dependency-row"><i class="fa-solid fa-hammer dep-icon"></i><div><strong>xcodebuild</strong><span>Drives test, Simulator build, and the Release device build with <code>CODE_SIGNING_ALLOWED=NO</code>.</span></div></div>
                     <div class="dependency-row"><i class="fa-solid fa-mobile-screen dep-icon"></i><div><strong>simctl</strong><span>Boots a simulator, sets light/dark appearance, launches the app with a screenshot argument, and captures each frame.</span></div></div>
-                    <div class="dependency-row"><i class="fa-solid fa-file-zipper dep-icon"></i><div><strong>Artifact Upload</strong><span>Publishes the 18-image screenshot set on every run, and an unsigned <code>.ipa</code> on tagged runs.</span></div></div>
-                    <div class="dependency-row"><i class="fa-solid fa-download dep-icon"></i><div><strong>Sideloadly</strong><span>Signs and installs the downloaded <code>.ipa</code> with a free Apple ID — the only step performed by hand.</span></div></div>
+                    <div class="dependency-row"><i class="fa-solid fa-file-zipper dep-icon"></i><div><strong>Artifact Upload</strong><span>Publishes the 20-image screenshot set on every run, and an unsigned <code>.ipa</code> on tagged runs.</span></div></div>
+                    <div class="dependency-row"><i class="fa-solid fa-download dep-icon"></i><div><strong>Sideloadly or IPASide</strong><span>Either tool signs and installs the downloaded <code>.ipa</code> with a free Apple ID — the only step performed by hand. IPASide is an alternative on Windows.</span></div></div>
                 </div>
             </div></div>
         </section>
@@ -1331,9 +1364,9 @@ xcodebuild test \
                         <thead><tr><th>Job</th><th>Runner / Trigger</th><th>Purpose</th></tr></thead>
                         <tbody>
                             <tr><td><code>content-lint</code></td><td>ubuntu · every push/PR</td><td><code>validate_content.py --strict</code>. Gates the macOS jobs so a bad JSON edit never costs a runner minute.</td></tr>
-                            <tr><td><code>unit-tests</code></td><td>macos-14 · every push/PR</td><td>Runs all 69 tests. Kept separate so a test failure still lets the screenshot job produce a picture.</td></tr>
-                            <tr class="target-row-highlight"><td><code>simulator-check</code></td><td><span class="taxonomy-tag target-style">macos-14 · every push/PR</span></td><td>Builds, verifies bundled JSON and the compiled icon are really inside the <code>.app</code>, then captures 18 screenshots.</td></tr>
-                            <tr><td><code>device-build</code></td><td>macos-14 · tags matching <code>v*</code></td><td>Release build with signing disabled, zipped into a <code>Payload/</code> structure as an unsigned <code>.ipa</code>.</td></tr>
+                            <tr><td><code>unit-tests</code></td><td>macos-15 · every push/PR</td><td>Runs all 71 tests. Kept separate so a test failure still lets the screenshot job produce a picture.</td></tr>
+                            <tr class="target-row-highlight"><td><code>simulator-check</code></td><td><span class="taxonomy-tag target-style">macos-15 · every push/PR</span></td><td>Builds, verifies bundled JSON and the compiled icon are really inside the <code>.app</code>, then captures 20 screenshots.</td></tr>
+                            <tr><td><code>device-build</code></td><td>macos-15 · tags matching <code>v*</code></td><td>Runs only after the lint, test and screenshot jobs pass. Release build with signing disabled, zipped into a <code>Payload/</code> structure as an unsigned <code>.ipa</code>.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1345,7 +1378,7 @@ xcodebuild test \
                 <div class="panel-header-content">
                     <span class="panel-tag">Verification Layer</span>
                     <h2>Deterministic Screenshot Capture</h2>
-                    <p class="panel-desc">Nine screens in two appearances, seeded so nothing is ever photographed empty.</p>
+                    <p class="panel-desc">Ten screens in two appearances, seeded so nothing is ever photographed empty.</p>
                 </div>
                 <div class="chevron"></div>
             </div>
@@ -1356,14 +1389,14 @@ xcodebuild test \
                         <div class="theory-explanation">The app is relaunched once per screen with a <code>screenshot:&lt;name&gt;</code> argument. The harness seeds deterministic progress and opens straight to that page — so there is no UI automation script to go stale as the interface changes.</div>
                     </div>
                     <div class="theory-block stagger-child">
-                        <div class="theory-card-header"><div class="theory-title">Count as a Guard</div><span class="theory-badge champion-badge">18 expected</span></div>
-                        <div class="theory-explanation">A crash on launch still yields a screenshot — of the home screen — so a plausible file count is not proof of success. A <em>short</em> count, however, is proof of failure, and the job fails below 18.</div>
+                        <div class="theory-card-header"><div class="theory-title">Count as a Guard</div><span class="theory-badge champion-badge">20 expected</span></div>
+                        <div class="theory-explanation">A crash on launch still yields a screenshot — of the home screen — so a plausible file count is not proof of success. A <em>short</em> count, however, is proof of failure, and the job fails below 20.</div>
                     </div>
                 </div>
                 <div class="terminal-panel code-showcase stagger-child" style="margin-top:24px;">
                     <div class="terminal-header"><div class="terminal-dots"><div class="terminal-dot"></div><div class="terminal-dot"></div><div class="terminal-dot"></div></div><div class="terminal-title">capture_every_screen.sh</div><div></div></div>
                     <div class="terminal-body"><pre data-lang="bash">BUNDLE=io.github.a1mohamad.toeflvocab
-SCREENS="library book section practice practice-revealed summary reports settings about"
+SCREENS="library book section practice practice-revealed practice-tip summary reports settings about"
 
 for appearance in light dark; do
   xcrun simctl ui "$UDID" appearance "$appearance"
@@ -1376,8 +1409,8 @@ for appearance in light dark; do
 done
 
 COUNT=$(ls -1 screenshots | wc -l | tr -d ' ')
-if [ "$COUNT" -lt 18 ]; then
-  echo "::error::expected 18 screenshots, got $COUNT"
+if [ "$COUNT" -lt 20 ]; then
+  echo "::error::expected 20 screenshots, got $COUNT"
   exit 1
 fi</pre></div>
                 </div>
@@ -1414,7 +1447,7 @@ fi</pre></div>
                     </div>
                 </div>
                 <div class="executive-summary-box stagger-child" style="margin-top:24px;">
-                    <p><strong>Why it matters here specifically:</strong> a missing icon is invisible until the app is on a home screen, which on this project means a tag, an artifact download and a Sideloadly run. Catching it in CI turns a multi-step manual discovery into a red check mark.</p>
+                    <p><strong>Why it matters here specifically:</strong> a missing icon is invisible until the app is on a home screen, which on this project means a tag, an artifact download and a manual install with Sideloadly or IPASide. Catching it in CI turns a multi-step manual discovery into a red check mark.</p>
                 </div>
             </div></div>
         </section>
@@ -1433,11 +1466,12 @@ fi</pre></div>
                     <div class="terminal-panel implementation-code">
                         <div class="terminal-header"><div class="terminal-dots"><div class="terminal-dot"></div><div class="terminal-dot"></div><div class="terminal-dot"></div></div><div class="terminal-title">release.sh</div><div></div></div>
                         <div class="terminal-body compact-code"><pre data-lang="bash"># Only a v* tag triggers the device-build job
-git tag v1.2
-git push origin v1.2
+# &lt;next&gt; is the version being shipped
+git tag -a v&lt;next&gt; -m "v&lt;next&gt;"
+git push origin v&lt;next&gt;
 
 # Then: download the unsigned .ipa artifact from the run,
-# sign and install it with Sideloadly using a free Apple ID.</pre></div>
+# sign and install it with Sideloadly or IPASide using a free Apple ID.</pre></div>
                     </div>
                     <div class="terminal-panel implementation-code">
                         <div class="terminal-header"><div class="terminal-dots"><div class="terminal-dot"></div><div class="terminal-dot"></div><div class="terminal-dot"></div></div><div class="terminal-title">package_unsigned_ipa.sh</div><div></div></div>
@@ -1462,7 +1496,7 @@ zip -qr TOEFLVocab.ipa Payload</pre></div>
                             <tr><td>Sideloaded builds expire</td><td>Re-signing needed roughly weekly</td><td><span class="taxonomy-tag">Known limit</span></td></tr>
                             <tr><td>App ID registration cap</td><td>Only a few IDs per rolling 7-day window</td><td><span class="taxonomy-tag">Known limit</span></td></tr>
                             <tr><td>No paid entitlements</td><td>No push, iCloud sync, or App Groups</td><td><span class="taxonomy-tag">By design</span></td></tr>
-                            <tr><td>No App Store distribution</td><td>Install is manual via Sideloadly</td><td><span class="taxonomy-tag">By design</span></td></tr>
+                            <tr><td>No App Store distribution</td><td>Install is manual via Sideloadly or IPASide</td><td><span class="taxonomy-tag">By design</span></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1497,8 +1531,8 @@ zip -qr TOEFLVocab.ipa Payload</pre></div>
                         <p class="theory-explanation">The serialized progress format matches, so a backup exported on iPhone restores on Android and back again. Cross-platform migration needs no converter.</p>
                     </div>
                     <div class="theory-block stagger-child">
-                        <div class="theory-card-header"><div class="theory-title">Rebuilt Surface</div><span class="theory-badge">35 Kotlin files</span></div>
-                        <p class="theory-explanation">Every view, icon, chart, navigation route and speech call had to be re-chosen for the platform. <strong>8,373 lines</strong> of Kotlin against <strong>5,853</strong> of Swift.</p>
+                        <div class="theory-card-header"><div class="theory-title">Rebuilt Surface</div><span class="theory-badge">36 Kotlin files</span></div>
+                        <p class="theory-explanation">Every view, icon, chart, navigation route and speech call had to be re-chosen for the platform. <strong>8,755 lines</strong> of Kotlin against <strong>6,220</strong> of Swift.</p>
                     </div>
                 </div>
             </div></div>
@@ -1553,7 +1587,7 @@ zip -qr TOEFLVocab.ipa Payload</pre></div>
                             <tr><td>Backup files</td><td><code>fileExporter</code> / <code>fileImporter</code></td><td>Storage Access Framework</td><td>Same two-step flow — decode and validate <em>before</em> prompting to overwrite.</td></tr>
                             <tr><td>Reduce motion</td><td><code>accessibilityReduceMotion</code></td><td>Animator duration scale of 0</td><td>Android has no single switch; the duration scale is the signal apps are expected to read.</td></tr>
                             <tr><td>Debug harness</td><td><code>#if DEBUG</code>, launch argument</td><td><code>BuildConfig.DEBUG</code>, intent extra</td><td><code>am start</code> passes extras, not argv. R8 folds the constant and strips the branch from release.</td></tr>
-                            <tr><td>Distribution</td><td>Sideloadly, expires weekly</td><td>Signed APK, no expiry</td><td>Android has no equivalent of the free-provisioning seven-day limit.</td></tr>
+                            <tr><td>Distribution</td><td>Sideloadly or IPASide, expires weekly</td><td>Signed APK, no expiry</td><td>Android has no equivalent of the free-provisioning seven-day limit.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1633,7 +1667,7 @@ zip -qr TOEFLVocab.ipa Payload</pre></div>
             </div>
             <div class="section-body"><div class="section-body-inner">
                 <div class="synthesis-gradient-box stagger-child">
-                    <p><strong>The constraint held on a second platform.</strong> The iOS build proved a native app could be produced on Windows with no Mac. The Android build repeats the method against a different toolchain — no Android Studio, no local SDK, no emulator, no Compose Previews — and reaches the same place: <strong>59 JVM unit tests</strong>, an 18-image screenshot suite per run, and a signed, installable artifact, none of it ever compiled on the developer's machine.</p>
+                    <p><strong>The constraint held on a second platform.</strong> The iOS build proved a native app could be produced on Windows with no Mac. The Android build repeats the method against a different toolchain — no Android Studio, no local SDK, no emulator, no Compose Previews — and reaches the same place: <strong>68 JVM unit tests</strong>, a 20-image screenshot suite per run, and a signed, installable artifact, none of it ever compiled on the developer's machine.</p>
                     <p><strong>The engine survived translation intact.</strong> Because the ordering algorithm is deterministic and score-based, the Kotlin port could be verified against the same expectations as the Swift original rather than by eye. That is what made a screen-for-screen port tractable without an emulator to check it in.</p>
                     <p><strong>The port exposed one genuine design weakness.</strong> Swift's mutating value types had quietly carried a guarantee — copy on assignment — that the Kotlin translation had to make explicit. The Android model layer is arguably the clearer of the two as a result.</p>
                 </div>
@@ -1654,12 +1688,13 @@ zip -qr TOEFLVocab.ipa Payload</pre></div>
         </div>
         <div class="section-body"><div class="section-body-inner">
             <div class="synthesis-gradient-box stagger-child">
-                <p><strong>Delivered:</strong> The same complete offline vocabulary trainer on two platforms — <strong>358 entries</strong> across 17 sections and two books, an adaptive practice engine with a deterministic weakness score, a five-answer cycle rule, library-wide Extra Practice, full reporting, on-device pronunciation in three accents, grammar usage tips split out of the definitions that carry them, English/Persian UI with RTL held consistent, and progress backup and restore that is interchangeable between the two builds. <strong>29 Swift files / 5,853 lines</strong> and <strong>35 Kotlin files / 8,373 lines</strong>, covered by <strong>128 unit tests</strong> in total.</p>
-                <p><strong>Engineering result:</strong> Both repositories are an answer to the same constraint — the developer's machine can build neither platform. That produced a generated-not-committed Xcode project, a shared Python content validator as the only local feedback loop, a four-job pipeline on each side that gates expensive runners behind a 15-second check, an 18-image screenshot suite per platform standing in for SwiftUI Previews and Compose Previews alike, and an artifact-verification step that catches a build which succeeds while shipping nothing.</p>
+                <p><strong>Delivered:</strong> The same complete offline vocabulary trainer on two platforms — <strong>1,917 entries</strong> across 111 sections and three books, an adaptive practice engine with a deterministic weakness score, a five-answer cycle rule, library-wide Extra Practice, full reporting, on-device pronunciation in three accents, numbered meanings, highlighted grammar usage tips, English/Persian UI with RTL held consistent, and progress backup and restore that is interchangeable between the two builds. <strong>30 Swift files / 6,220 lines</strong> and <strong>36 Kotlin files / 8,755 lines</strong>, covered by <strong>139 unit tests</strong> in total.</p>
+                <p><strong>Since the first release:</strong> version 2.0 added the 125 appendix, completed the 504 and 400 books, numbered multiple meanings, highlighted usage tips and corrected 152 transcription typos. Version 2.1 completed the appendix (125 main words and 127 extras in 21 letter sections), fixed pronunciation audio on iOS, and made saving, backup import and system Back more reliable on Android. The languages, frameworks and build tools are the same.</p>
+                <p><strong>Engineering result:</strong> Both repositories are an answer to the same constraint — the developer's machine can build neither platform. That produced a generated-not-committed Xcode project, a shared Python content validator as the only local feedback loop, a four-job pipeline on each side that gates expensive runners behind a 15-second check, a 20-image screenshot suite per platform standing in for SwiftUI Previews and Compose Previews alike, and an artifact-verification step that catches a build which succeeds while shipping nothing.</p>
                 <p><strong>Where it stops:</strong> Progress still does not sync across devices, and there are no push reminders on either platform. The iOS build additionally expires roughly weekly — a consequence of the free Apple ID tier that the Android build, signed with a self-managed keystore, does not share.</p>
                 <p><strong>Moving forward:</strong></p>
                 <ul>
-                    <li>Grow the library beyond 358 entries — a data-only change that now updates both apps at once, already validated by shared tooling.</li>
+                    <li>Keep refining the three word lists — a data-only change that now updates both apps at once, already validated by shared tooling.</li>
                     <li>Add spaced-repetition scheduling on top of the existing weakness score, using <code>lastAnsweredAt</code>, which is already recorded on both platforms but unused for timing.</li>
                     <li>Revisit SwiftData once iOS 17 is a safe floor; <code>ProgressState</code> is the only shape that would need porting, and the Kotlin side would have to keep writing the current format to stay interchangeable.</li>
                     <li>Store distribution and cloud sync — gated behind the paid Apple Developer Program on one side and a Play Console account on the other, both deliberately avoided so far.</li>
