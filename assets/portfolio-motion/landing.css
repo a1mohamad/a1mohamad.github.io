@@ -104,15 +104,17 @@
 #amir-latent .a1-endpoint span{font-size:.85em;}
 @keyframes a1-badge{0%,14.479638%{opacity:1;}17.7884615%,95.1923077%{opacity:0;}100%{opacity:1;}}
 @media(max-width:760px){
-  #amir-latent .a1-stage{inset:0 0 8px;perspective:750px;}
-  #amir-latent .a1-deck{--u:min(2.22cqw,3.6cqh,10px);width:min(72cqw,128cqh,420px);}
+  #amir-latent .hero { row-gap: 12px; padding-bottom: 10px; }
+  #amir-latent .art { overflow: clip; min-width: 0; min-height: 0; }
+  #amir-latent .a1-stage{inset:4px 0 6px;perspective:750px;}
+  #amir-latent .a1-deck{--u:min(2.05cqw,2.55cqh,10px);width:min(72cqw,104cqh,420px);}
   #amir-latent .a1-face{border-radius:8px;}
   #amir-latent .a1-endpoint{right:-4%;bottom:-6%;min-width:36%;padding:.65em .8em;transform:translateZ(22px);}
   @keyframes a1-orbit{0%{transform:translate3d(-4px,2px,-6px) rotateX(6deg) rotateY(-12deg) rotateZ(-1deg);}55%{transform:translate3d(0,-4px,5px) rotateX(-2deg) rotateY(0deg) rotateZ(0deg);}100%{transform:translate3d(4px,0,0) rotateX(4deg) rotateY(12deg) rotateZ(1deg);}}
 }
 @media(max-width:760px) and (max-height:650px){
-  #amir-latent .a1-stage{inset:14px 0 4px;}
-  #amir-latent .a1-deck{--u:min(2.1cqw,3.15cqh,8px);width:min(70cqw,145cqh,260px);}
+  #amir-latent .a1-stage{inset:3px 0 4px;}
+  #amir-latent .a1-deck{--u:min(2.05cqw,2.55cqh,8px);width:min(70cqw,104cqh,260px);}
   #amir-latent .a1-code-row{min-height:1.4em;}
   #amir-latent .a1-window,#amir-latent .a1-code-body{padding-block:.45em;}
   #amir-latent .a1-editor-footer,#amir-latent .a1-endpoint{display:none;}
