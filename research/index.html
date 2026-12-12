@@ -368,17 +368,17 @@
             letter-spacing: -0.035em;
         }
 
-        .vitrine-tile:hover::before {
-            transform: scale(1.055);
-            filter: saturate(1.08) contrast(1.05);
-        }
-
-        .vitrine-tile:hover::after {
-            opacity: 0.88;
-        }
-
-        .vitrine-tile:hover .vitrine-title {
-            transform: translateY(-4px);
+        @media (prefers-reduced-motion: no-preference) {
+            .vitrine-tile:is(:hover, :focus-visible)::before {
+                transform: perspective(900px) rotateY(-2deg) scale(1.09) translateX(.7%);
+                filter: saturate(1.08) contrast(1.05);
+            }
+            .vitrine-tile:is(:hover, :focus-visible)::after {
+                opacity: 0.88;
+            }
+            .vitrine-tile:is(:hover, :focus-visible) .vitrine-title {
+                transform: translateY(-9px);
+            }
         }
 
         .vitrine-tile:focus-visible {

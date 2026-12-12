@@ -69,11 +69,6 @@ body { margin: 0; }
 #amir-latent .action:hover .arrow { transform: rotate(-35deg); background: #ffffff13; }
 #amir-latent .action:active { transform: translateY(0); }
 #amir-latent .art { position: relative; min-width: 0; height: 490px; z-index: 1; align-self: center; }
-#amir-latent .sculpture { position: absolute; width: 116%; height: 110%; left: -8%; top: -5%; display: block; touch-action: pan-y; }
-#amir-latent .art-caption { position: absolute; bottom: -20px; left: 5%; right: 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
-#amir-latent .art-title { font-size: 12px; letter-spacing: .17em; color: #87888e; text-transform: uppercase; }
-#amir-latent .art-title span { color: #cac3b8; }
-#amir-latent .art-detail { font-size: 12px; color: #898b95; letter-spacing: .02em; }
 #amir-latent .bottom { border-top: 1px solid var(--edge); }
 #amir-latent .about { display: grid; grid-template-columns: 1fr 1.38fr; align-items: start; gap: 35px; padding: 27px 0; }
 #amir-latent .about-label { font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacing: .16em; margin: 4px 0; color: #86878f; }
@@ -96,7 +91,6 @@ body { margin: 0; }
  #amir-latent .hero { min-height: 575px; padding: 48px 0 65px; }
  #amir-latent h1 { font-size: clamp(66px,8vw,88px); }
  #amir-latent .art { height: 425px; }
- #amir-latent .sculpture { width: 117%; left: -6%; }
 }
 @media(max-width:760px) {
  #amir-latent .frame { padding: 0 25px; }
@@ -110,8 +104,6 @@ body { margin: 0; }
  #amir-latent .description { max-width: 460px; }
  #amir-latent .actions { margin-top: 27px; }
  #amir-latent .art { height: 385px; margin-top: 7px; }
- #amir-latent .sculpture { top: 0; height: 100%; width: 108%; left: -4%; }
- #amir-latent .art-caption { left: 0; bottom: 0; }
  #amir-latent .about { grid-template-columns: 1fr; gap: 9px; padding: 23px 0; }
  #amir-latent .about-text { font-size: 14px; }
  #amir-latent .footer { align-items: flex-start; flex-direction: column-reverse; gap: 12px; }
@@ -131,7 +123,6 @@ body { margin: 0; }
  #amir-latent .action { padding: 12px 12px 12px 16px; gap: 8px; font-size: 14px; min-height: 62px; }
  #amir-latent .action .arrow { width: 27px; height: 27px; font-size: 17px; }
  #amir-latent .art { height: 325px; margin-top: 5px; }
- #amir-latent .art-title { font-size: 11px; letter-spacing: .10em; }
  #amir-latent .socials { gap: 20px; }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -205,10 +196,6 @@ body { margin: 0; }
  #amir-latent .action .action-icon { font-size: 13px; width: 15px; }
  #amir-latent .action .arrow { width: 15px; font-size: 17px; }
  #amir-latent .art { min-height: 0; height: auto; align-self: stretch; margin: 0; }
- #amir-latent .sculpture { width: 106%; height: calc(100% - 17px); left: -3%; top: 0; }
- #amir-latent .art-caption { left: 0; right: 0; bottom: 3px; gap: 5px; }
- #amir-latent .art-title { font-size: 10px; letter-spacing: .1em; }
- #amir-latent .art-detail { font-size: 10px; }
  #amir-latent .bottom { display: none; }
  #amir-latent .footer { padding: 5px 0 3px; gap: 3px; }
  #amir-latent .contact-line { width: min(100%,330px); justify-content: space-between; gap: 0; }
@@ -235,11 +222,10 @@ body { margin: 0; }
  #amir-latent .description { display: none; }
  #amir-latent h1 { font-size: 33px; }
  #amir-latent .art { height: 100%; }
- #amir-latent .art-caption { justify-content: center; }
- #amir-latent .art-detail { display: none; }
 }
 
 </style>
+<link rel="stylesheet" href="assets/portfolio-motion/landing.css">
 </head>
 <body>
 <div id="amir-latent">
@@ -281,12 +267,105 @@ body { margin: 0; }
       <a class="action" href="https://a1mohamad.github.io/about-me/index.html"><i class="fa-regular fa-user action-icon" aria-hidden="true"></i><span class="action-label">About Me</span><span class="arrow" aria-hidden="true">↗</span></a>
      </div>
     </div>
-    <div class="art animate-in delay-2">
-     <canvas class="sculpture" role="img" aria-label="Illustrative neural network: light signals travel from input neurons through hidden layers to output neurons.">An animated neural network showing signals moving from inputs through hidden layers to outputs.</canvas>
-     <div class="art-caption">
-      <span class="art-title"><span>Neural architecture</span></span>
-      <span class="art-detail">Input → inference → output</span>
-     </div>
+    <div class="art">
+     <div class="a1-stage" role="img" aria-label="Four rotating 3D code cards: PyTorch training, FastAPI inference, Docker deployment, TypeScript frontend."><div class="a1-deck" aria-hidden="true">
+<div class="a1-slide" style="--phase:0s;--accent:#d6bea0">
+      <div class="a1-turn"><div class="a1-face a1-front">
+<div class="a1-window"><i></i><i></i><i></i><span>train.py</span><small>PYTORCH</small></div>
+<div class="a1-code-body" dir="ltr">
+<div class="a1-code-row"><span class="a1-ln">01</span><span class="a1-src" style="--typing:a1-type-1-1"><span class="a1-kw">import</span> torch</span></div>
+<div class="a1-code-row"><span class="a1-ln">02</span><span class="a1-src" style="--typing:a1-type-1-2"><span class="a1-kw">from</span> torch <span class="a1-kw">import</span> nn</span></div>
+<div class="a1-code-row"><span class="a1-ln">03</span><span class="a1-src" style="--typing:none"> </span></div>
+<div class="a1-code-row"><span class="a1-ln">04</span><span class="a1-src" style="--typing:a1-type-1-4">model = nn.Sequential(nn.Linear(<span class="a1-num">4</span>, <span class="a1-num">8</span>),</span></div>
+<div class="a1-code-row"><span class="a1-ln">05</span><span class="a1-src" style="--typing:a1-type-1-5">    nn.ReLU(), nn.Linear(<span class="a1-num">8</span>, <span class="a1-num">1</span>))</span></div>
+<div class="a1-code-row"><span class="a1-ln">06</span><span class="a1-src" style="--typing:a1-type-1-6">opt = torch.optim.Adam(model.parameters())</span></div>
+<div class="a1-code-row"><span class="a1-ln">07</span><span class="a1-src" style="--typing:a1-type-1-7"><span class="a1-kw">for</span> x, y in train_loader:</span></div>
+<div class="a1-code-row"><span class="a1-ln">08</span><span class="a1-src" style="--typing:a1-type-1-8">    opt.zero_grad()</span></div>
+<div class="a1-code-row"><span class="a1-ln">09</span><span class="a1-src" style="--typing:a1-type-1-9">    loss = nn.functional.mse_loss(model(x), y)</span></div>
+<div class="a1-code-row"><span class="a1-ln">10</span><span class="a1-src" style="--typing:a1-type-1-10">    loss.backward()</span></div>
+<div class="a1-code-row"><span class="a1-ln">11</span><span class="a1-src" style="--typing:a1-type-1-11">    opt.step()</span></div>
+<div class="a1-code-row"><span class="a1-ln">12</span><span class="a1-src" style="--typing:a1-type-1-12">model.eval()</span></div>
+<div class="a1-code-row"><span class="a1-ln">13</span><span class="a1-src" style="--typing:a1-type-1-13">torch.jit.script(model).save(<span class="a1-str">"</span><span class="a1-str">model.pt</span><span class="a1-str">"</span>)</span></div>
+</div>
+<div class="a1-progress"><b></b></div>
+<div class="a1-editor-footer"><span>model training</span><span>01 / 04</span></div>
+</div>
+      <div class="a1-face a1-reverse"><div class="a1-reverse-head"><span>train.py</span><span>01 / 04</span></div><div class="a1-reverse-mark">&lt;/&gt;</div><div class="a1-reverse-foot"><span>PYTORCH</span><span>A1 / ENGINEERING</span></div></div></div>
+      <div class="a1-endpoint"><i></i><b>MODEL</b><span>model.pt</span></div>
+    </div>
+<div class="a1-slide" style="--phase:-19.5s;--accent:#a4c5af">
+      <div class="a1-turn"><div class="a1-face a1-front">
+<div class="a1-window"><i></i><i></i><i></i><span>inference.py</span><small>FASTAPI</small></div>
+<div class="a1-code-body" dir="ltr">
+<div class="a1-code-row"><span class="a1-ln">01</span><span class="a1-src" style="--typing:a1-type-2-1"><span class="a1-kw">from</span> fastapi <span class="a1-kw">import</span> FastAPI</span></div>
+<div class="a1-code-row"><span class="a1-ln">02</span><span class="a1-src" style="--typing:a1-type-2-2"><span class="a1-kw">import</span> torch</span></div>
+<div class="a1-code-row"><span class="a1-ln">03</span><span class="a1-src" style="--typing:none"> </span></div>
+<div class="a1-code-row"><span class="a1-ln">04</span><span class="a1-src" style="--typing:a1-type-2-4">app = FastAPI()</span></div>
+<div class="a1-code-row"><span class="a1-ln">05</span><span class="a1-src" style="--typing:a1-type-2-5">model = torch.jit.load(<span class="a1-str">"</span><span class="a1-str">model.pt</span><span class="a1-str">"</span>)</span></div>
+<div class="a1-code-row"><span class="a1-ln">06</span><span class="a1-src" style="--typing:a1-type-2-6">model.eval()</span></div>
+<div class="a1-code-row"><span class="a1-ln">07</span><span class="a1-src" style="--typing:none"> </span></div>
+<div class="a1-code-row"><span class="a1-ln">08</span><span class="a1-src" style="--typing:a1-type-2-8"><span class="a1-fn">@app</span>.post(<span class="a1-str">"</span><span class="a1-str">/predict</span><span class="a1-str">"</span>)</span></div>
+<div class="a1-code-row"><span class="a1-ln">09</span><span class="a1-src" style="--typing:a1-type-2-9"><span class="a1-kw">def</span> <span class="a1-fn">predict</span>(features: <span class="a1-kw">list</span>[<span class="a1-kw">float</span>]):</span></div>
+<div class="a1-code-row"><span class="a1-ln">10</span><span class="a1-src" style="--typing:a1-type-2-10">    x = torch.tensor([features])</span></div>
+<div class="a1-code-row"><span class="a1-ln">11</span><span class="a1-src" style="--typing:a1-type-2-11"> <span class="a1-kw">with</span> torch.inference_mode():</span></div>
+<div class="a1-code-row"><span class="a1-ln">12</span><span class="a1-src" style="--typing:a1-type-2-12"> <span class="a1-kw">return</span> model(x).tolist()</span></div>
+<div class="a1-code-row"><span class="a1-ln">13</span><span class="a1-src" style="--typing:none"> </span></div>
+</div>
+<div class="a1-progress"><b></b></div>
+<div class="a1-editor-footer"><span>model serving</span><span>02 / 04</span></div>
+</div>
+      <div class="a1-face a1-reverse"><div class="a1-reverse-head"><span>inference.py</span><span>02 / 04</span></div><div class="a1-reverse-mark">{ }</div><div class="a1-reverse-foot"><span>FASTAPI</span><span>A1 / ENGINEERING</span></div></div></div>
+      <div class="a1-endpoint"><i></i><b>POST</b><span>/predict</span></div>
+    </div>
+<div class="a1-slide" style="--phase:-13s;--accent:#98b6d2">
+      <div class="a1-turn"><div class="a1-face a1-front">
+<div class="a1-window"><i></i><i></i><i></i><span>Dockerfile</span><small>DOCKER</small></div>
+<div class="a1-code-body" dir="ltr">
+<div class="a1-code-row"><span class="a1-ln">01</span><span class="a1-src" style="--typing:a1-type-3-1"><span class="a1-kw">FROM</span> <span class="a1-str">python:3.12-slim</span></span></div>
+<div class="a1-code-row"><span class="a1-ln">02</span><span class="a1-src" style="--typing:none"> </span></div>
+<div class="a1-code-row"><span class="a1-ln">03</span><span class="a1-src" style="--typing:a1-type-3-3"><span class="a1-kw">WORKDIR</span> <span class="a1-str">/app</span></span></div>
+<div class="a1-code-row"><span class="a1-ln">04</span><span class="a1-src" style="--typing:a1-type-3-4"><span class="a1-kw">COPY</span> requirements.txt .</span></div>
+<div class="a1-code-row"><span class="a1-ln">05</span><span class="a1-src" style="--typing:a1-type-3-5"><span class="a1-kw">RUN</span> pip install --no-cache-dir <span class="a1-str">\</span></span></div>
+<div class="a1-code-row"><span class="a1-ln">06</span><span class="a1-src" style="--typing:a1-type-3-6">    -r requirements.txt</span></div>
+<div class="a1-code-row"><span class="a1-ln">07</span><span class="a1-src" style="--typing:none"> </span></div>
+<div class="a1-code-row"><span class="a1-ln">08</span><span class="a1-src" style="--typing:a1-type-3-8"><span class="a1-kw">COPY</span> inference.py model.pt ./</span></div>
+<div class="a1-code-row"><span class="a1-ln">09</span><span class="a1-src" style="--typing:a1-type-3-9"><span class="a1-kw">EXPOSE</span> <span class="a1-str">8000</span></span></div>
+<div class="a1-code-row"><span class="a1-ln">10</span><span class="a1-src" style="--typing:a1-type-3-10"><span class="a1-kw">CMD</span> [<span class="a1-str">"uvicorn"</span>, <span class="a1-str">"inference:app"</span>, <span class="a1-str">\</span></span></div>
+<div class="a1-code-row"><span class="a1-ln">11</span><span class="a1-src" style="--typing:a1-type-3-11"> <span class="a1-str">"--host"</span>, <span class="a1-str">"0.0.0.0"</span>, <span class="a1-str">\</span></span></div>
+<div class="a1-code-row"><span class="a1-ln">12</span><span class="a1-src" style="--typing:a1-type-3-12"> <span class="a1-str">"--port"</span>, <span class="a1-str">"8000"</span>]</span></div>
+<div class="a1-code-row"><span class="a1-ln">13</span><span class="a1-src" style="--typing:none"> </span></div>
+</div>
+<div class="a1-progress"><b></b></div>
+<div class="a1-editor-footer"><span>container runtime</span><span>03 / 04</span></div>
+</div>
+      <div class="a1-face a1-reverse"><div class="a1-reverse-head"><span>Dockerfile</span><span>03 / 04</span></div><div class="a1-reverse-mark">◫</div><div class="a1-reverse-foot"><span>DOCKER</span><span>A1 / ENGINEERING</span></div></div></div>
+      <div class="a1-endpoint"><i></i><b>PORT</b><span>8000</span></div>
+    </div>
+<div class="a1-slide" style="--phase:-6.5s;--accent:#d5ba82">
+      <div class="a1-turn"><div class="a1-face a1-front">
+<div class="a1-window"><i></i><i></i><i></i><span>predict.ts</span><small>TYPESCRIPT</small></div>
+<div class="a1-code-body" dir="ltr">
+<div class="a1-code-row"><span class="a1-ln">01</span><span class="a1-src" style="--typing:a1-type-4-1"><span class="a1-kw">type</span> Features = <span class="a1-kw">number</span>[];</span></div>
+<div class="a1-code-row"><span class="a1-ln">02</span><span class="a1-src" style="--typing:none"> </span></div>
+<div class="a1-code-row"><span class="a1-ln">03</span><span class="a1-src" style="--typing:a1-type-4-3"><span class="a1-kw">async</span> <span class="a1-kw">function</span> predict(x: <span class="a1-kw">Features</span>) {</span></div>
+<div class="a1-code-row"><span class="a1-ln">04</span><span class="a1-src" style="--typing:a1-type-4-4"> <span class="a1-kw">const</span> res = <span class="a1-kw">await</span> fetch(<span class="a1-str">'/predict'</span>, {</span></div>
+<div class="a1-code-row"><span class="a1-ln">05</span><span class="a1-src" style="--typing:a1-type-4-5">    method: <span class="a1-str">'POST'</span>,</span></div>
+<div class="a1-code-row"><span class="a1-ln">06</span><span class="a1-src" style="--typing:a1-type-4-6">    headers: {</span></div>
+<div class="a1-code-row"><span class="a1-ln">07</span><span class="a1-src" style="--typing:a1-type-4-7"> <span class="a1-str">'Content-Type'</span>: <span class="a1-str">'application/json'</span></span></div>
+<div class="a1-code-row"><span class="a1-ln">08</span><span class="a1-src" style="--typing:a1-type-4-8">    },</span></div>
+<div class="a1-code-row"><span class="a1-ln">09</span><span class="a1-src" style="--typing:a1-type-4-9">    body: <span class="a1-kw">JSON.stringify</span>(x)</span></div>
+<div class="a1-code-row"><span class="a1-ln">10</span><span class="a1-src" style="--typing:a1-type-4-10">  });</span></div>
+<div class="a1-code-row"><span class="a1-ln">11</span><span class="a1-src" style="--typing:a1-type-4-11"> <span class="a1-kw">if</span> (!res.ok) <span class="a1-kw">throw</span> Error(<span class="a1-str">'Request failed'</span>);</span></div>
+<div class="a1-code-row"><span class="a1-ln">12</span><span class="a1-src" style="--typing:a1-type-4-12"> <span class="a1-kw">return</span> <span class="a1-kw">await</span> res.json();</span></div>
+<div class="a1-code-row"><span class="a1-ln">13</span><span class="a1-src" style="--typing:a1-type-4-13">}</span></div>
+</div>
+<div class="a1-progress"><b></b></div>
+<div class="a1-editor-footer"><span>frontend integration</span><span>04 / 04</span></div>
+</div>
+      <div class="a1-face a1-reverse"><div class="a1-reverse-head"><span>predict.ts</span><span>04 / 04</span></div><div class="a1-reverse-mark">TS</div><div class="a1-reverse-foot"><span>TYPESCRIPT</span><span>A1 / ENGINEERING</span></div></div></div>
+      <div class="a1-endpoint"><i></i><b>FETCH</b><span>/predict</span></div>
+    </div>
+</div></div>
     </div>
    </section>
    <section class="bottom" aria-label="About my work">
@@ -313,425 +392,9 @@ body { margin: 0; }
 </div>
 <script>
 (() => {
- 'use strict';
-function createNeural3D(root, fallbackCanvas, nodes, edges) {
- const surface = document.createElement('canvas');
- surface.className = fallbackCanvas.className;
- surface.setAttribute('aria-hidden','true');
- surface.style.pointerEvents='none';
- const gl = surface.getContext('webgl', {alpha:true, antialias:false, depth:true, premultipliedAlpha:true, powerPreference:'low-power'});
- if (!gl) return null;
- let lost=false, ready=false, pixelWidth=1, pixelHeight=1, blurWidth=1, blurHeight=1;
- let sceneProgram, blurProgram, compositeProgram, meshBuffer, quadBuffer, sceneTarget, blurA, blurB;
- const shaderSources = {
-  vertex: `
-   attribute vec3 a_position;
-   attribute vec3 a_normal;
-   attribute vec3 a_info;
-   uniform vec2 u_resolution;
-   uniform vec2 u_pointer;
-   uniform float u_time;
-   uniform float u_motion;
-   varying vec3 v_normal;
-   varying vec3 v_position;
-   varying vec3 v_info;
-   mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
-   mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
-   mat3 rz(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}
-   void main(){
-    float yaw=-.62+sin(u_time*.14)*.17*u_motion+u_pointer.x*.18;
-    float pitch=.35+cos(u_time*.11)*.08*u_motion+u_pointer.y*.11;
-    mat3 rotation=rz(-.21)*rx(pitch)*ry(yaw);
-    vec3 p=rotation*a_position;
-    p.y+=sin(u_time*.23)*.025*u_motion;
-    v_normal=rotation*a_normal;v_position=p;v_info=a_info;
-    float camera=6.5;
-    float aspect=u_resolution.x/u_resolution.y;
-    float scale=min(aspect/4.9,1./2.95)*2.;
-    float w=camera-p.z;
-    vec2 xy=p.xy*scale*camera;
-    xy.x/=aspect;xy.y+=.055*w;
-    gl_Position=vec4(xy,1.01005*w-.201005,w);
-   }
-  `,
-  fragment: `
-   precision mediump float;
-   varying vec3 v_normal;
-   varying vec3 v_position;
-   varying vec3 v_info;
-   uniform float u_time;
-   void main(){
-    vec3 n=normalize(v_normal);
-    vec3 view=normalize(vec3(0.,0.,6.5)-v_position);
-    vec3 light=normalize(vec3(-1.4,2.6,3.3));
-    vec3 rimLight=normalize(vec3(2.3,-.7,1.));
-    float diffuse=max(dot(n,light),0.);
-    float rimDiffuse=max(dot(n,rimLight),0.);
-    float spec=pow(max(dot(n,normalize(light+view)),0.),64.);
-    float specWide=pow(max(dot(n,normalize(light+view)),0.),13.);
-    float rim=pow(1.-abs(dot(n,view)),2.5);
-    float phase=mod(u_time*.78,8.4)-.75;
-    float dist=phase-v_info.x;
-    float active=exp(-dist*dist/ .10);
-    float tail=exp(-pow((dist-.23)/.35,2.))*.42;
-    vec3 blue=vec3(.20,.48,.80);
-    vec3 gold=vec3(1.,.65,.26);
-    vec3 lightGold=vec3(1.,.91,.72);
-    float isNode=v_info.z;
-    vec3 metal=vec3(.018,.042,.073)*( .35+diffuse*.8 );
-    metal+=blue*(diffuse*.08+rimDiffuse*.055+rim*.21);
-    metal+=vec3(.90,.95,1.)*(spec*.88+specWide*.12)*isNode;
-    metal+=blue*.09*(1.-isNode)*v_info.y;
-    metal+=gold*(active*.8+tail*.19)*( .45+isNode*.55 );
-    metal+=lightGold*active*(spec*.85+rim*.17);
-    metal+=lightGold*active*active*(1.-isNode)*.75*v_info.y;
-    float depth=clamp((v_position.z+2.2)/4.4,0.,1.);
-    metal*=.38+.62*depth;
-    metal=1.-exp(-metal*1.65);
-    gl_FragColor=vec4(metal,1.);
-   }
-  `,
-  quad: `
-   attribute vec2 a_position;
-   varying vec2 v_uv;
-   void main(){v_uv=a_position*.5+.5;gl_Position=vec4(a_position,0.,1.);}
-  `,
-  blur: `
-   precision mediump float;
-   uniform sampler2D u_texture;
-   uniform vec2 u_step;
-   uniform float u_threshold;
-   varying vec2 v_uv;
-   vec3 tap(vec2 uv){vec3 c=texture2D(u_texture,uv).rgb;float b=max(c.r,max(c.g,c.b));return c*mix(1.,smoothstep(.12,.62,b),u_threshold);}
-   void main(){
-    vec3 c=tap(v_uv)*.227027;
-    c+=(tap(v_uv+u_step*1.384615)+tap(v_uv-u_step*1.384615))*.316216;
-    c+=(tap(v_uv+u_step*3.230769)+tap(v_uv-u_step*3.230769))*.070270;
-    gl_FragColor=vec4(c,1.);
-   }
-  `,
-  composite: `
-   precision mediump float;
-   uniform sampler2D u_scene;
-   uniform sampler2D u_glow;
-   varying vec2 v_uv;
-   void main(){
-    vec4 scene=texture2D(u_scene,v_uv);
-    vec3 bloom=texture2D(u_glow,v_uv).rgb;
-    vec3 c=scene.rgb+bloom*1.35;
-    float a=max(scene.a,max(c.r,max(c.g,c.b)));
-    gl_FragColor=vec4(min(c,vec3(1.)),min(a,1.));
-   }
-  `
- };
- const vertices=[];
- const add=(p,n,layer,weight,type)=>vertices.push(p[0],p[1],p[2],n[0],n[1],n[2],layer,weight,type);
- const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
- const normalize=a=>{const d=Math.hypot(...a)||1;return a.map(v=>v/d);};
- const tau=Math.PI*2;
- // Spheres are lit meshes; the connections are curved tubes in the same 3D space.
- nodes.forEach(node=>{
-  const rings=8,sectors=12,radius=node.layer===6?.062:.039+node.seed*.013;
-  const point=(i,j)=>{
-   const v=i/rings*Math.PI,u=j/sectors*tau,n=[Math.sin(v)*Math.cos(u),Math.cos(v),Math.sin(v)*Math.sin(u)];
-   return {p:[node.x+n[0]*radius,node.y+n[1]*radius,node.z+n[2]*radius],n};
-  };
-  for(let i=0;i<rings;i++)for(let j=0;j<sectors;j++){
-   const a=point(i,j),b=point(i+1,j),c=point(i,j+1),d=point(i+1,j+1);
-   [a,b,c,b,d,c].forEach(v=>add(v.p,v.n,node.layer,1,1));
-  }
- });
- edges.forEach(edge=>{
-  const a=nodes[edge.a],b=nodes[edge.b];
-  const direction=normalize([b.x-a.x,b.y-a.y,b.z-a.z]);
-  const side=normalize(cross(direction,Math.abs(direction[1])<.9?[0,1,0]:[0,0,1]));
-  const up=normalize(cross(direction,side));
-  const segments=10,sides=5,radius=.0038+edge.weight*.002;
-  const point=(i,j)=>{
-   const t=i/segments,angle=j/sides*tau,bend=Math.sin(t*Math.PI)*edge.bend*.11;
-   const center=[a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t+side[1]*bend,a.z+(b.z-a.z)*t+side[2]*bend];
-   const n=side.map((v,k)=>v*Math.cos(angle)+up[k]*Math.sin(angle));
-   return {p:center.map((v,k)=>v+n[k]*radius),n,t};
-  };
-  for(let i=0;i<segments;i++)for(let j=0;j<sides;j++){
-   const a=point(i,j),b=point(i+1,j),c=point(i,j+1),d=point(i+1,j+1);
-   [a,b,c,b,d,c].forEach(v=>add(v.p,v.n,edge.layer+v.t,edge.weight,0));
-  }
- });
- const mesh=new Float32Array(vertices);
- function shader(type,source){
-  const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
-  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const message=gl.getShaderInfoLog(s);gl.deleteShader(s);throw new Error(message);}
-  return s;
- }
- function program(vertex,fragment){
-  const v=shader(gl.VERTEX_SHADER,vertex),f=shader(gl.FRAGMENT_SHADER,fragment),p=gl.createProgram();
-  gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);gl.deleteShader(v);gl.deleteShader(f);
-  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
-  return p;
- }
- function target(depth){
-  const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  return {texture,framebuffer:gl.createFramebuffer(),depth:depth?gl.createRenderbuffer():null};
- }
- function sizeTarget(t,w,h){
-  gl.bindTexture(gl.TEXTURE_2D,t.texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
-  gl.bindFramebuffer(gl.FRAMEBUFFER,t.framebuffer);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t.texture,0);
-  if(t.depth){gl.bindRenderbuffer(gl.RENDERBUFFER,t.depth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,t.depth);}
-  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw new Error('Incomplete render target');
- }
- function init(){
-  sceneProgram=program(shaderSources.vertex,shaderSources.fragment);
-  blurProgram=program(shaderSources.quad,shaderSources.blur);
-  compositeProgram=program(shaderSources.quad,shaderSources.composite);
-  meshBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,meshBuffer);gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);
-  quadBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quadBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
-  sceneTarget=target(true);blurA=target(false);blurB=target(false);ready=true;
- }
- function resize(width,height,ratio){
-  if(lost||!ready)return;
-  pixelWidth=Math.max(1,Math.round(width*Math.min(ratio,1.5)));
-  pixelHeight=Math.max(1,Math.round(height*Math.min(ratio,1.5)));
-  surface.width=pixelWidth;surface.height=pixelHeight;
-  blurWidth=Math.max(1,Math.round(pixelWidth*.5));blurHeight=Math.max(1,Math.round(pixelHeight*.5));
-  try{sizeTarget(sceneTarget,pixelWidth,pixelHeight);sizeTarget(blurA,blurWidth,blurHeight);sizeTarget(blurB,blurWidth,blurHeight);}
-  catch{ready=false;surface.style.visibility='hidden';fallbackCanvas.style.visibility='visible';}
- }
- const uni=(p,name)=>gl.getUniformLocation(p,name);
- function bindQuad(p){
-  gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,quadBuffer);
-  for(let i=0;i<3;i++)gl.disableVertexAttribArray(i);
-  const a=gl.getAttribLocation(p,'a_position');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
- }
- function bindTexture(p,name,texture,unit){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,texture);gl.uniform1i(uni(p,name),unit);}
- function blur(source,destination,x,y,threshold){
-  gl.bindFramebuffer(gl.FRAMEBUFFER,destination.framebuffer);gl.viewport(0,0,blurWidth,blurHeight);
-  bindQuad(blurProgram);bindTexture(blurProgram,'u_texture',source.texture,0);
-  gl.uniform2f(uni(blurProgram,'u_step'),x,y);gl.uniform1f(uni(blurProgram,'u_threshold'),threshold);gl.drawArrays(gl.TRIANGLES,0,6);
- }
- function render(time,pointerX,pointerY){
-  if(!ready||lost)return false;
-  gl.bindFramebuffer(gl.FRAMEBUFFER,sceneTarget.framebuffer);gl.viewport(0,0,pixelWidth,pixelHeight);
-  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.BLEND);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  gl.useProgram(sceneProgram);gl.bindBuffer(gl.ARRAY_BUFFER,meshBuffer);
-  ['a_position','a_normal','a_info'].forEach((name,i)=>{const a=gl.getAttribLocation(sceneProgram,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,36,i*12);});
-  gl.uniform2f(uni(sceneProgram,'u_resolution'),pixelWidth,pixelHeight);gl.uniform2f(uni(sceneProgram,'u_pointer'),pointerX,pointerY);
-  gl.uniform1f(uni(sceneProgram,'u_time'),time);gl.uniform1f(uni(sceneProgram,'u_motion'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:1);
-  gl.drawArrays(gl.TRIANGLES,0,mesh.length/9);
-  gl.disable(gl.DEPTH_TEST);
-  blur(sceneTarget,blurA,2.1/pixelWidth,0,1);blur(blurA,blurB,0,2.1/pixelHeight,0);
-  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,pixelWidth,pixelHeight);
-  bindQuad(compositeProgram);bindTexture(compositeProgram,'u_scene',sceneTarget.texture,0);bindTexture(compositeProgram,'u_glow',blurB.texture,1);gl.drawArrays(gl.TRIANGLES,0,6);
-  fallbackCanvas.style.visibility='hidden';surface.style.visibility='visible';return true;
- }
- try{init();fallbackCanvas.parentElement.insertBefore(surface,fallbackCanvas);}
- catch{surface.remove();return null;}
- surface.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;surface.style.visibility='hidden';fallbackCanvas.style.visibility='visible';});
- surface.addEventListener('webglcontextrestored',()=>{lost=false;try{init();resize(pixelWidth,pixelHeight,1);}catch{ready=false;}});
- return {resize,render};
-}
-
  const root = document.getElementById('amir-latent');
  if (!root) return;
- const canvas = root.querySelector('.sculpture');
- const ctx = canvas.getContext('2d');
  const contact = root.querySelector('.connect');
- const reduced = matchMedia('(prefers-reduced-motion: reduce)');
- const finePointer = matchMedia('(pointer: fine)');
- let width = 1, height = 1, ratio = 1;
- let elapsed = 1.8, last = 0, frame = 0, visible = true;
- let targetX = 0, targetY = 0, pointerX = 0, pointerY = 0;
- const layerCounts = [9, 21, 31, 31, 21, 9, 4];
- const nodes = [], layers = [], edges = [];
- const TAU = Math.PI * 2;
-
- // An illustrative feed-forward topology. Signals propagate only between
- // adjacent layers; the animation does not imply a running trained model.
- layerCounts.forEach((count, layer) => {
-  const group = [];
-  for (let i = 0; i < count; i++) {
-   const angle = i * 2.3999632297 + layer * .38;
-   const extent = layer === 0 || layer === 5 ? .72 : layer === 6 ? .40 : 1.05;
-   const r = Math.sqrt((i+.3)/count)*extent;
-   const seed = (i*37+layer*19)%101/101;
-   const node = {id:nodes.length, layer, x:(layer-3)*.67+(seed-.5)*.11, y:Math.cos(angle)*r, z:Math.sin(angle)*r, seed};
-   nodes.push(node); group.push(node);
-  }
-  layers.push(group);
- });
- for(let layer=0; layer<layers.length-1; layer++) {
-  const from = layers[layer], to = layers[layer+1], seen = new Set();
-  const connect = (a,b) => {
-   const key = a.id+':'+b.id;
-   if(seen.has(key))return;
-   seen.add(key);
-   edges.push({a:a.id,b:b.id,layer,weight:.3+((a.id*13+b.id*7)%41)/58,bend:((a.id*17+b.id*11)%21-10)/10});
-  };
-  from.forEach((node,i) => {
-   const nearest=to.slice().sort((a,b)=>(a.y-node.y)**2+(a.z-node.z)**2-((b.y-node.y)**2+(b.z-node.z)**2));
-   nearest.slice(0,3).forEach(next=>connect(node,next));
-   connect(node,to[(i*5+layer+3)%to.length]);
-  });
-  // Every neuron receives a connection, including expanding hidden layers.
-  to.forEach(node => {
-   const nearest=from.slice().sort((a,b)=>(a.y-node.y)**2+(a.z-node.z)**2-((b.y-node.y)**2+(b.z-node.z)**2))[0];
-   connect(nearest,node);
-  });
- }
-
- const spatial = createNeural3D(root,canvas,nodes,edges);
- function project(x,y,z) {
-  const drift = reduced.matches ? 0 : Math.sin(elapsed*.12)*.024;
-  const yaw=-.46+pointerX*.10+drift, pitch=.17+pointerY*.07, roll=-.17;
-  const x1=x*Math.cos(yaw)+z*Math.sin(yaw), z1=-x*Math.sin(yaw)+z*Math.cos(yaw);
-  const y1=y*Math.cos(pitch)-z1*Math.sin(pitch), z2=y*Math.sin(pitch)+z1*Math.cos(pitch);
-  const x2=x1*Math.cos(roll)-y1*Math.sin(roll), y2=x1*Math.sin(roll)+y1*Math.cos(roll);
-  const perspective=6.4/(6.4-z2), scale=Math.min(width/4.9,height/2.8);
-  return {x:width*.50+x2*scale*perspective,y:height*.46+y2*scale*perspective,z:z2,p:perspective};
- }
- function activation(layer, offset=0) {
-  const phase=(elapsed*.78)%8.4-.75;
-  return Math.exp(-Math.pow((phase-layer-offset)/.47,2));
- }
- const makeBloom = warm => {
-  const sprite=document.createElement('canvas');sprite.width=96;sprite.height=96;
-  const s=sprite.getContext('2d');if(!s)return null;
-  const g=s.createRadialGradient(48,48,0,48,48,48);
-  g.addColorStop(0,warm?'rgba(255,237,204,.95)':'rgba(199,224,255,.95)');
-  g.addColorStop(.08,warm?'rgba(255,220,171,.64)':'rgba(155,203,255,.60)');
-  g.addColorStop(.24,warm?'rgba(218,168,102,.18)':'rgba(106,155,231,.14)');
-  g.addColorStop(.62,warm?'rgba(190,142,86,.035)':'rgba(77,116,189,.025)');
-  g.addColorStop(1,'rgba(0,0,0,0)');s.fillStyle=g;s.fillRect(0,0,96,96);return sprite;
- };
- const warmBloom=makeBloom(true),coolBloom=makeBloom(false);
- function glow(x,y,r,alpha,warm=true) {
-  const sprite=warm?warmBloom:coolBloom;if(!sprite)return;
-  ctx.globalAlpha=Math.min(1,alpha);ctx.drawImage(sprite,x-r,y-r,r*2,r*2);ctx.globalAlpha=1;
- }
- function curve(a,b,t,bend) {
-  const shift=Math.sin(t*Math.PI)*bend*Math.min(width,height)*.027;
-  return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t+shift};
- }
- function trace(a,b,bend,from=0,to=1) {
-  ctx.beginPath();
-  const first=curve(a,b,from,bend);ctx.moveTo(first.x,first.y);
-  for(let j=1;j<=10;j++) {const p=curve(a,b,from+(to-from)*j/10,bend);ctx.lineTo(p.x,p.y);}
- }
- function render() {
-  if(!ctx)return;
-  ctx.setTransform(ratio,0,0,ratio,0,0);
-  ctx.clearRect(0,0,width,height);
-  if(spatial&&spatial.render(elapsed,pointerX,pointerY))return;
-  canvas.style.visibility='visible';
-  const pts=nodes.map(n=>project(n.x,n.y,n.z));
-  const phase=(elapsed*.78)%8.4-.75;
-
-  ctx.globalCompositeOperation='screen';
-  // Broad, low-intensity light gives the connected layers volume.
-  layers.forEach((group,layer)=>{
-   const center=project(group[0].x,0,0),active=activation(layer);
-   glow(center.x,center.y,Math.min(width,height)*.35,.12+active*.26,active>.12);
-  });
-  // Fine partial contours suggest layer depth without visible containers.
-  layers.forEach((group, layer) => {
-   const r=layer===0||layer===5?.84:layer===6?.53:1.17;
-   ctx.beginPath();
-   for(let i=0;i<=70;i++) {
-    const angle=i/90*TAU+.25,p=project(group[0].x,Math.cos(angle)*r,Math.sin(angle)*r);
-    if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);
-   }
-   ctx.lineWidth=.6;ctx.strokeStyle=`rgba(151,180,214,${.025+activation(layer)*.08})`;ctx.stroke();
-  });
-
-  edges.slice().sort((a,b)=>pts[a.a].z+pts[a.b].z-pts[b.a].z-pts[b.b].z).forEach(edge => {
-   const a=pts[edge.a],b=pts[edge.b], light=activation(edge.layer,.48);
-   const front=Math.max(.2,Math.min(1,(a.z+b.z+3)/6));
-   trace(a,b,edge.bend);
-   ctx.strokeStyle=`rgba(135,175,224,${(.055+front*.085)*edge.weight})`;
-   ctx.lineWidth=.55;ctx.stroke();
-   if(light>.012) {
-    ctx.strokeStyle=`rgba(234,194,142,${light*edge.weight*.31})`;
-    ctx.lineWidth=.7+light*.5;ctx.stroke();
-   }
-   const progress=phase-edge.layer+(nodes[edge.a].seed-.5)*.12;
-   if(progress>0&&progress<1) {
-    const strength=Math.sin(progress*Math.PI)*edge.weight;
-    const head=curve(a,b,progress,edge.bend),x=head.x,y=head.y;
-    const tail=Math.max(0,progress-.30),tailPoint=curve(a,b,tail,edge.bend);
-    const grad=ctx.createLinearGradient(tailPoint.x,tailPoint.y,x,y);
-    grad.addColorStop(0,'rgba(224,189,140,0)');grad.addColorStop(1,`rgba(248,222,181,${strength*.76})`);
-    trace(a,b,edge.bend,tail,progress);
-    ctx.strokeStyle=grad;ctx.lineWidth=1.5;ctx.stroke();
-    glow(x,y,13,strength*.64);
-    ctx.beginPath();ctx.arc(x,y,1.2,0,TAU);ctx.fillStyle=`rgba(255,245,225,${strength*.96})`;ctx.fill();
-   }
-  });
-
-  nodes.slice().sort((a,b)=>pts[a.id].z-pts[b.id].z).forEach(node => {
-   const p=pts[node.id], active=activation(node.layer,(node.seed-.5)*.1);
-   const front=Math.max(.3,Math.min(1,(p.z+2)/4));
-   const r=(node.layer===6?3.1:1.9)*p.p;
-   glow(p.x,p.y,(16+active*15)*p.p,.23+active*.64,node.layer===6||active>.08);
-   const g=ctx.createRadialGradient(p.x-r*.32,p.y-r*.38,.1,p.x,p.y,r);
-   g.addColorStop(0,active>.08?'#fff7e8':'#d8e2f2');
-   g.addColorStop(.28,active>.08?'#e7c28d':'#98a7bd');
-   g.addColorStop(1,active>.08?'#66513b':'#303b4d');
-   ctx.globalAlpha=.5+front*.35+active*.15;
-   ctx.beginPath();ctx.arc(p.x,p.y,r+active*.55,0,TAU);ctx.fillStyle=g;ctx.fill();ctx.globalAlpha=1;
-   ctx.beginPath();ctx.arc(p.x,p.y,r+3.2+active*1.2,0,TAU);
-   ctx.lineWidth=.6;ctx.strokeStyle=`rgba(216,194,159,${.035+active*.27})`;ctx.stroke();
-   if(active>.18) {
-    const pulse=1-active;
-    ctx.beginPath();ctx.arc(p.x,p.y,r+4+pulse*10,0,TAU);
-    ctx.strokeStyle=`rgba(220,195,151,${active*.1})`;ctx.lineWidth=.5;ctx.stroke();
-   }
-  });
-
-  // Labels describe the diagram, rather than presenting fabricated metrics.
-  ctx.globalCompositeOperation='source-over';
-  const labelY=height*.93;
-  ctx.font='500 11px Inter, system-ui, sans-serif';ctx.textAlign='center';
-  const captions=[{layer:0,text:'INPUT'},{layer:3,text:'HIDDEN LAYERS'},{layer:6,text:'OUTPUT'}];
-  captions.forEach(({layer,text}) => {
-   const center=project(layers[layer][0].x,0,0);
-   const x=Math.max(29,Math.min(width-29,center.x));
-   ctx.fillStyle=`rgba(190,192,201,${.56+activation(layer)*.35})`;ctx.fillText(text,x,labelY);
-   ctx.beginPath();ctx.moveTo(x,labelY-20);ctx.lineTo(x,labelY-12);ctx.lineWidth=.7;ctx.strokeStyle='#777f8d66';ctx.stroke();
-  });
- }
- function resize() {
-  if(!ctx)return;
-  const box=canvas.getBoundingClientRect();
-  width=Math.max(1,box.width);height=Math.max(1,box.height);
-  ratio=Math.min(devicePixelRatio||1,1.7);
-  canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
-  if(spatial)spatial.resize(width,height,ratio);
-  render();
- }
- function schedule() {
-  if(ctx&&!frame&&visible&&!document.hidden&&root.isConnected)frame=requestAnimationFrame(tick);
- }
- function tick(now) {
-  frame=0;
-  if(!root.isConnected)return;
-  if(!last)last=now;
-  if(now-last<1000/(finePointer.matches?30:24)){schedule();return;}
-  const delta=Math.min((now-last)/1000,.09);last=now;
-  // Playback remains automatic; the OS preference reduces its intensity.
-  elapsed+=delta*(reduced.matches?.28:1);
-  pointerX+=(targetX-pointerX)*.035;pointerY+=(targetY-pointerY)*.035;
-  render();schedule();
- }
- root.addEventListener('pointermove',e=>{
-  if(!finePointer.matches||reduced.matches)return;
-  const box=root.getBoundingClientRect();
-  targetX=Math.max(-1,Math.min(1,(e.clientX-box.left)/box.width*2-1));
-  targetY=Math.max(-1,Math.min(1,(e.clientY-box.top)/Math.min(box.height,850)*2-1));
- },{passive:true});
- root.addEventListener('pointerleave',()=>{targetX=0;targetY=0;});
- reduced.addEventListener('change',()=>{targetX=0;targetY=0;});
  root.querySelectorAll('.action').forEach(button=>{
   button.addEventListener('pointermove',e=>{
    const box=button.getBoundingClientRect();
@@ -739,15 +402,6 @@ function createNeural3D(root, fallbackCanvas, nodes, edges) {
    button.style.setProperty('--py',(e.clientY-box.top)+'px');
   },{passive:true});
  });
- const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(root.querySelector('.art'));
- const intersectionObserver=new IntersectionObserver(entries=>{
-  visible=entries[0].isIntersecting;last=0;
-  if(visible)schedule();else{cancelAnimationFrame(frame);frame=0;}
- },{threshold:.01});
- intersectionObserver.observe(root);
- document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden){cancelAnimationFrame(frame);frame=0;}else schedule();});
- resize();schedule();
-
  let toastTimer;
  root.querySelectorAll('.copy-email').forEach(button=>button.addEventListener('click',async()=>{
   const statuses=[root.querySelector('.contact-note'),root.querySelector('.footer-toast')];
