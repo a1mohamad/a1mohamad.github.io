@@ -1,57 +1,61 @@
-/* Page-specific motion accents. Loaded only by the three portfolio overview pages. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  body[data-a1-motion-page="about"] .portrait-slot { perspective: 700px; }
-  body[data-a1-motion-page="about"] .portrait-slot .portrait-frame {
-    transition: transform .75s cubic-bezier(.16,1,.3,1), box-shadow .75s ease;
-  }
+/* Motion accents for the portfolio overview pages. Keep the existing layouts intact. */
+body[data-a1-motion-page="about"] .portrait-slot { perspective: 700px; }
+body[data-a1-motion-page="about"] .portrait-slot .portrait-frame {
+  transition: transform .75s cubic-bezier(.16,1,.3,1), box-shadow .75s ease;
+  transform-origin: center;
+}
+@media (hover: hover) and (pointer: fine) {
   body[data-a1-motion-page="about"] .portrait-slot:hover .portrait-frame {
-    transform: translateY(-5px) rotateY(-13deg) rotateX(5deg) translateZ(14px);
-    box-shadow: 0 34px 70px #0009, 0 0 20px #d6b56f14;
+    transform: translateY(-8px) rotateY(-26deg) rotateX(10deg) translateZ(18px);
+    box-shadow: 0 34px 70px #0009, 0 0 30px #d6b56f35;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  /* Apps: timed light signals travel along the existing deployment map routes.
-     Finite sequence after the existing reveal observer marks the diagram visible. */
-  body[data-a1-motion-page="apps"] .deployment-console.visible .pipeline-map .route::after {
-    content: ''; position: absolute; top: -1px; left: 0; width: 23px; height: 3px;
-    border-radius: 50%; pointer-events: none;
-    background: linear-gradient(90deg, transparent, #b7dff8, #fff);
-    box-shadow: 0 0 10px #7dd3fc66;
-    animation: a1-route-travel 4s cubic-bezier(.4,0,.25,1) .25s 2 both;
-  }
-  body[data-a1-motion-page="apps"] .deployment-console.visible .pipeline-map .route-b::after { animation-delay: .95s; }
-  body[data-a1-motion-page="apps"] .deployment-console.visible .pipeline-map .route-c::after { animation-delay: 1.65s; }
-  body[data-a1-motion-page="apps"] .deployment-console.visible .pipeline-map .node i {
-    animation: a1-node-light 4s ease-in-out var(--a1-node-delay, .15s) 2;
-  }
-  body[data-a1-motion-page="apps"] .node-api { --a1-node-delay: .65s; }
-  body[data-a1-motion-page="apps"] .node-db { --a1-node-delay: 1.15s; }
-  body[data-a1-motion-page="apps"] .node-cloud { --a1-node-delay: 1.65s; }
-  body[data-a1-motion-page="apps"] .node-ui { --a1-node-delay: 2.15s; }
-  @keyframes a1-route-travel {
-    0% { left: 0; opacity: 0; }
-    12% { opacity: .9; }
-    72% { left: calc(100% - 23px); opacity: .85; }
-    82%,100% { left: calc(100% - 23px); opacity: 0; }
-  }
-  @keyframes a1-node-light {
-    0%,35%,100% { filter: none; }
-    16% { filter: brightness(1.28) drop-shadow(0 0 8px #9dcdeb77); }
-  }
-  /* Timeline markers are decorative; content never disappears or changes order. */
-  body[data-a1-motion-page="education"] .roadmap-section.visible .road-step::before,
-  body[data-a1-motion-page="about"] .journey.visible .journey-item::before {
-    animation: a1-milestone-arrival .85s cubic-bezier(.22,1,.36,1) var(--a1-step-delay, .15s) 1 both;
-  }
-  body[data-a1-motion-page="education"] .road-step:nth-child(2), body[data-a1-motion-page="about"] .journey-item:nth-child(2) { --a1-step-delay: .34s; }
-  body[data-a1-motion-page="education"] .road-step:nth-child(3), body[data-a1-motion-page="about"] .journey-item:nth-child(3) { --a1-step-delay: .53s; }
-  body[data-a1-motion-page="education"] .road-step:nth-child(4), body[data-a1-motion-page="about"] .journey-item:nth-child(4) { --a1-step-delay: .72s; }
-  body[data-a1-motion-page="education"] .road-step:nth-child(5), body[data-a1-motion-page="about"] .journey-item:nth-child(5) { --a1-step-delay: .91s; }
-  body[data-a1-motion-page="education"] .road-step:nth-child(6), body[data-a1-motion-page="about"] .journey-item:nth-child(6) { --a1-step-delay: 1.1s; }
-  body[data-a1-motion-page="education"] .road-step:nth-child(7) { --a1-step-delay: 1.29s; }
-  @keyframes a1-milestone-arrival {
-    0%,100% { scale: 1; opacity: 1; }
-    36% { scale: 1.38; opacity: .8; }
-    66% { scale: .96; opacity: 1; }
-  }
+
+/* Apps: bright packets and staggered node activation, running continuously. The
+   scoped important animation defeats the original page-wide reduced-motion reset. */
+body[data-a1-motion-page="apps"] .pipeline-map { perspective: 800px; }
+body[data-a1-motion-page="apps"] .pipeline-map .route::after {
+  content: ''; position: absolute; top: -2px; left: 0; width: 36px; height: 5px;
+  border-radius: 999px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #80cfff, #fff);
+  box-shadow: 0 0 7px #b7e5ff, 0 0 18px #7dd3fcaa;
+  animation: a1-route-travel 3.6s linear var(--a1-route-delay, 0s) infinite both !important;
+}
+body[data-a1-motion-page="apps"] .pipeline-map .route-b { --a1-route-delay: -1.2s; }
+body[data-a1-motion-page="apps"] .pipeline-map .route-c { --a1-route-delay: -2.4s; }
+body[data-a1-motion-page="apps"] .pipeline-map .node i {
+  animation: a1-node-light 3.6s ease-in-out var(--a1-node-delay, 0s) infinite both !important;
+}
+body[data-a1-motion-page="apps"] .node-api { --a1-node-delay: -.72s; }
+body[data-a1-motion-page="apps"] .node-db { --a1-node-delay: -1.44s; }
+body[data-a1-motion-page="apps"] .node-cloud { --a1-node-delay: -2.16s; }
+body[data-a1-motion-page="apps"] .node-ui { --a1-node-delay: -2.88s; }
+@keyframes a1-route-travel {
+  0% { left: 0; opacity: 0; }
+  8% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { left: calc(100% - 36px); opacity: 0; }
+}
+@keyframes a1-node-light {
+  0%, 40%, 100% { transform: none; filter: none; }
+  18% { transform: translateY(-4px) scale(1.25) rotateY(-16deg); filter: brightness(1.5) drop-shadow(0 0 10px #9dcdeb); }
+}
+
+/* Timelines: staggered marker pulses. The active marker is brighter and larger,
+   while its text and all timeline positions stay fixed. */
+body[data-a1-motion-page="education"] .road-step { --a1-marker: #e4e9f2; --a1-halo: #b7c8e8; }
+body[data-a1-motion-page="about"] .journey-item { --a1-marker: #efcf83; --a1-halo: #d1b46d; }
+body[data-a1-motion-page="education"] .roadmap-section.visible .road-step::before,
+body[data-a1-motion-page="about"] .journey.visible .journey-item::before {
+  animation: a1-milestone-arrival 5.6s ease-in-out var(--a1-step-delay, 0s) infinite both;
+}
+body[data-a1-motion-page="education"] .road-step:nth-child(2), body[data-a1-motion-page="about"] .journey-item:nth-child(2) { --a1-step-delay: .7s; }
+body[data-a1-motion-page="education"] .road-step:nth-child(3), body[data-a1-motion-page="about"] .journey-item:nth-child(3) { --a1-step-delay: 1.4s; }
+body[data-a1-motion-page="education"] .road-step:nth-child(4), body[data-a1-motion-page="about"] .journey-item:nth-child(4) { --a1-step-delay: 2.1s; }
+body[data-a1-motion-page="education"] .road-step:nth-child(5), body[data-a1-motion-page="about"] .journey-item:nth-child(5) { --a1-step-delay: 2.8s; }
+body[data-a1-motion-page="education"] .road-step:nth-child(6), body[data-a1-motion-page="about"] .journey-item:nth-child(6) { --a1-step-delay: 3.5s; }
+body[data-a1-motion-page="education"] .road-step:nth-child(7) { --a1-step-delay: 4.2s; }
+@keyframes a1-milestone-arrival {
+  0%, 20%, 100% { scale: 1; filter: none; outline: 0 solid transparent; outline-offset: 0; }
+  9% { scale: 1.38; filter: drop-shadow(0 0 5px var(--a1-halo)); outline: 4px solid var(--a1-marker); outline-offset: 3px; }
 }

@@ -368,17 +368,16 @@
             letter-spacing: -0.035em;
         }
 
-        @media (prefers-reduced-motion: no-preference) {
-            .vitrine-tile:is(:hover, :focus-visible)::before {
-                transform: perspective(900px) rotateY(-2deg) scale(1.09) translateX(.7%);
-                filter: saturate(1.08) contrast(1.05);
-            }
-            .vitrine-tile:is(:hover, :focus-visible)::after {
-                opacity: 0.88;
-            }
-            .vitrine-tile:is(:hover, :focus-visible) .vitrine-title {
-                transform: translateY(-9px);
-            }
+        /* Keep the link stationary while its artwork moves in depth. */
+        .vitrine-tile:is(:hover, :focus-visible)::before {
+            transform: perspective(850px) rotateY(-7deg) rotateX(4deg) scale(1.16) translateX(1.2%);
+            filter: saturate(1.12) contrast(1.08);
+        }
+        .vitrine-tile:is(:hover, :focus-visible)::after {
+            opacity: 0.82;
+        }
+        .vitrine-tile:is(:hover, :focus-visible) .vitrine-title {
+            transform: translateY(-15px);
         }
 
         .vitrine-tile:focus-visible {
